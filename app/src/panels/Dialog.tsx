@@ -1,3 +1,4 @@
+import { useUiText } from "../lib/uiText";
 import {
   useEffect,
   useRef,
@@ -49,6 +50,7 @@ export function Dialog({
   onDismiss?: () => void;
   children: ReactNode;
 }) {
+  const t = useUiText();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -87,7 +89,7 @@ export function Dialog({
       style={style}
       role="dialog"
       aria-modal="true"
-      aria-label={label}
+      aria-label={t(label)}
       tabIndex={-1}
       onKeyDown={onKeyDown}
     >
@@ -129,10 +131,11 @@ export function DialogFrame({
   onSubmit?: (e: FormEvent) => void;
   children: ReactNode;
 }) {
+  const t = useUiText();
   const frame = (
     <>
       <div className="dialog-head">
-        <h1>{title}</h1>
+        <h1>{typeof title === "string" ? t(title) : title}</h1>
         {aside}
       </div>
       <div className={bodyClassName === undefined ? "dialog-body" : `dialog-body ${bodyClassName}`}>

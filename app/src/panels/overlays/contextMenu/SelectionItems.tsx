@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../../lib/uiText";
 import { useState } from "react";
 import {
   ARRANGE_ITEM,
@@ -27,6 +28,7 @@ import { LaneDensitySlider, LaneIslandsCheckbox } from "../../LaneDensitySlider"
 
 /** The system menu's items for a selection it is part of: its lanes, its pair or clan, its shape and its removal. */
 export function SelectionItems({ dismiss }: { dismiss: () => void }) {
+  const language = useUiLanguage((s) => s.language);
   const selection = useEditorStore((s) => s.selection);
   const connectSelected = useEditorStore((s) => s.connectSelected);
   const cutLanesBetweenSelected = useEditorStore((s) => s.cutLanesBetweenSelected);
@@ -74,7 +76,7 @@ export function SelectionItems({ dismiss }: { dismiss: () => void }) {
             deletion.run();
           }}
         >
-          {deletion.kind === "systems" ? `Delete systems (${selection.length})` : deletion.label}
+          {deletion.kind === "systems" ? (language === "simp_chinese" ? `删除恒星系（${selection.length}）` : `Delete systems (${selection.length})`) : deletion.label}
         </button>
       )}
     </>
@@ -83,6 +85,7 @@ export function SelectionItems({ dismiss }: { dismiss: () => void }) {
 
 /** Link nearby, under the Lane density it links at, previewing its lanes while hovered or focused. */
 function NearbyRow({ dismiss }: { dismiss: () => void }) {
+  const t = useUiText();
   const connectSelectedMesh = useEditorStore((s) => s.connectSelectedMesh);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -96,13 +99,13 @@ function NearbyRow({ dismiss }: { dismiss: () => void }) {
       onPointerLeave={() => setHovered(false)}
     >
       <label className="mesh-slider">
-        <span className="muted">sparse</span>
+        <span className="muted">{t("sparse")}</span>
         <LaneDensitySlider
-          label="Lane density"
+          label={t("Lane density")}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
         />
-        <span className="muted">dense</span>
+        <span className="muted">{t("dense")}</span>
       </label>
       <LaneIslandsCheckbox className="mesh-slider" />
       <button
@@ -114,7 +117,7 @@ function NearbyRow({ dismiss }: { dismiss: () => void }) {
           void connectSelectedMesh();
         }}
       >
-        {LINK_NEARBY_ITEM}
+        {t(LINK_NEARBY_ITEM)}
         {pairs === null ? "" : ` (${pairs.length})`}
       </button>
     </div>

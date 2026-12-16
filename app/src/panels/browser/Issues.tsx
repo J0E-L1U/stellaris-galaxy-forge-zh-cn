@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import type { Severity } from "../../generated/Severity";
 import { issueAnchor } from "../../lib/guideLinks";
 import type { AppIssue, AppIssueCode } from "../../lib/issues";
@@ -34,11 +35,12 @@ const EMPTY_LABELS: Record<IssueFilter, string> = {
 };
 
 function FilterButton({ filter, count }: { filter: IssueFilter; count: number }) {
+  const t = useUiText();
   const current = useIssuesStore((s) => s.filter);
   const setFilter = useIssuesStore((s) => s.setFilter);
   return (
     <button type="button" aria-pressed={current === filter} onClick={() => setFilter(filter)}>
-      {FILTER_LABELS[filter]} · {count}
+      {t(FILTER_LABELS[filter])} · {count}
     </button>
   );
 }
@@ -69,6 +71,7 @@ function SeverityDot({ severity }: { severity: Severity }) {
 
 /** What a row can do about its issue, by code; most codes have nothing but the jump. */
 function IssueFix({ issue }: { issue: AppIssue }) {
+  const t = useUiText();
   const updateEmpireCounts = useEditorStore((s) => s.updateEmpireCounts);
   const promptFeZoneFit = useEditorStore((s) => s.promptFeZoneFit);
   const addMarauderBases = useEditorStore((s) => s.addMarauderBases);
@@ -103,13 +106,15 @@ function IssueFix({ issue }: { issue: AppIssue }) {
   if (fix === null) return null;
   return (
     <button type="button" className="browser-fix" onClick={() => void fix.run()}>
-      {fix.label}
+      {t(fix.label)}
     </button>
   );
 }
 
 /** A save that stopped here, and the two ways out of it. */
 function PausedSaveBar() {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const paused = useFileSessionStore((s) => s.pausedSave);
   const resume = useFileSessionStore((s) => s.resumePausedSave);
   const dismiss = useFileSessionStore((s) => s.dismissPausedSave);
@@ -117,12 +122,12 @@ function PausedSaveBar() {
   const count = paused.count === 1 ? "1 issue" : `${paused.count} issues`;
   return (
     <div className="browser-paused">
-      <span>⚠ Save paused with {count} to check</span>
+      <span>{zh ? `⚠ 保存已暂停，有 ${paused.count} 项问题待检查` : `⚠ Save paused with ${count} to check`}</span>
       <button type="button" onClick={() => void resume()}>
-        Save anyway
+        {t("Save anyway")}
       </button>
       <button type="button" onClick={dismiss}>
-        Dismiss
+        {t("Dismiss")}
       </button>
     </div>
   );
@@ -130,6 +135,7 @@ function PausedSaveBar() {
 
 /** The validator's findings: what the file arrived with sits behind its own filter button. */
 export function Issues() {
+  const t = useUiText();
   const status = useFileSessionStore((s) => s.status);
   const issues = useIssuesStore((s) => s.issues);
   const setSelection = useEditorStore((s) => s.setSelection);
@@ -171,7 +177,7 @@ export function Issues() {
       </div>
       {shown.length === 0 && (
         <div className="muted">
-          {code === null ? EMPTY_LABELS[filter] : "Nothing of that kind is listed."}
+          {t(code === null ? EMPTY_LABELS[filter] : "Nothing of that kind is listed.")}
         </div>
       )}
       {issueGroups(shown, nameOf).map((group) => {
@@ -179,14 +185,14 @@ export function Issues() {
         return (
           <Group
             key={group.code}
-            label={group.title}
+            label={t(group.title)}
             count={group.rows.length}
             error={group.error}
             help={<HelpLink place="issues" anchor={issueAnchor(group.code)} topic={group.title} />}
             note={
               <>
-                {copy.why}
-                <span className="browser-group-fix">{copy.fix}</span>
+                {t(copy.why)}
+                <span className="browser-group-fix">{t(copy.fix)}</span>
               </>
             }
             open={!collapse.collapsed(group.code)}

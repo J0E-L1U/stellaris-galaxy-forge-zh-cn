@@ -1,4 +1,4 @@
-import { useUiText } from "../../lib/uiText";
+import { useUiLanguage, useUiText } from "../../lib/uiText";
 import type { MouseEvent, ReactNode } from "react";
 import type { CapabilityFlag } from "../../lib/capabilities";
 import { documentCapabilities, supports } from "../../lib/capabilities";
@@ -183,12 +183,14 @@ export function Properties({ children, mono }: { children: ReactNode; mono?: boo
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="muted ins-empty">{children}</div>;
+  const t = useUiText();
+  return <div className="muted ins-empty">{typeof children === "string" ? t(children) : children}</div>;
 }
 
 /** What a page the open document cannot read says instead of its view. */
 export function Placeholder({ children }: { children: ReactNode }) {
-  return <div className="muted ins-placeholder">{children}</div>;
+  const t = useUiText();
+  return <div className="muted ins-placeholder">{typeof children === "string" ? t(children) : children}</div>;
 }
 
 /**
@@ -329,12 +331,13 @@ export function LockedRow({
   reason: string;
   children: ReactNode;
 }) {
+  const t = useUiText();
   return (
     <PropertyRow label={label}>
       {children}
-      <span className="ins-locked" title={reason}>
+      <span className="ins-locked" title={t(reason)}>
         <LockGlyph />
-        can&apos;t edit yet
+        {t("can\'t edit yet")}
       </span>
     </PropertyRow>
   );
@@ -368,9 +371,10 @@ export function MoreButton({
   where?: string;
   onClick: () => void;
 }) {
+  const language = useUiLanguage((s) => s.language);
   return (
     <button type="button" className="link ins-more" onClick={onClick}>
-      show {count} more{where === undefined ? "" : ` ${where}`}
+      {language === "simp_chinese" ? `再显示 ${count} 项${where === undefined ? "" : `（${where}）`}` : `show ${count} more${where === undefined ? "" : ` ${where}`}` }
     </button>
   );
 }

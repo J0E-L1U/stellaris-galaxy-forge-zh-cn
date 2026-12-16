@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { useMemo } from "react";
 import type { SpecialKind } from "../../generated/SpecialKind";
 import { pointGroups } from "../../lib/browserRows";
@@ -62,11 +63,12 @@ function PointSection({
   collapse: Collapse;
   sub?: boolean;
 }) {
+  const t = useUiText();
   const key = sub ? `${group.kind}/${group.key}` : group.key;
   return (
     <Group
-      label={group.label}
-      title={kindTitle(group.kind)}
+      label={sub ? group.label : t(group.label)}
+      title={t(kindTitle(group.kind))}
       count={group.count}
       open={!collapse.collapsed(key, sub || group.kind === "unique")}
       sub={sub}
@@ -90,6 +92,7 @@ export const POINTS_NOTE =
 
 /** Systems worth finding, grouped by kind, each group's eye driving its map layer. */
 export function Points() {
+  const t = useUiText();
   const scripted = useCanEdit("scripts");
   const systems = useGalaxyStore((s) => s.systems);
   const special = useGameDataStore((s) => s.special);
@@ -105,13 +108,13 @@ export function Points() {
   if (groups.length === 0) {
     return (
       <div className="muted">
-        {pending ? "Finding points of interest…" : "No points of interest in this save."}
+        {t(pending ? "Finding points of interest…" : "No points of interest in this save.")}
       </div>
     );
   }
   return (
     <div className="browser">
-      {scripted && <div className="browser-note src">{POINTS_NOTE}</div>}
+      {scripted && <div className="browser-note src">{t(POINTS_NOTE)}</div>}
       {groups.map((group) => (
         <PointSection key={group.key} group={group} collapse={collapse} />
       ))}

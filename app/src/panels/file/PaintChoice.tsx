@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { PAINT_CHECK, PAINT_CHOICE_WHY, PAINT_UNTICKED } from "../../lib/paintCopy";
 import { usePaintModStore } from "../../store/paintModStore";
 import { PaintModStatus } from "../chrome/PaintModStatus";
@@ -10,6 +11,7 @@ const BOX_ID = "paint-choice";
  * choice, the mod's status while it is ticked, and a warning while it is not.
  */
 export function PaintChoice() {
+  const t = useUiText();
   const paint = usePaintModStore((s) => s.paintChoice);
   const setPaintChoice = usePaintModStore((s) => s.setPaintChoice);
   return (
@@ -22,16 +24,16 @@ export function PaintChoice() {
       />
       <span>
         <span>
-          <label htmlFor={BOX_ID}>{PAINT_CHECK}</label>{" "}
+          <label htmlFor={BOX_ID}>{t(PAINT_CHECK)}</label>{" "}
           <HelpLink place="paintChoice" topic="Paint a Galaxy" />
         </span>
-        <span className="setup-why">{PAINT_CHOICE_WHY}</span>
+        <span className="setup-why">{t(PAINT_CHOICE_WHY)}</span>
         {paint ? (
           <PaintModStatus />
         ) : (
           <span className="setup-warn" role="alert">
             <span aria-hidden="true">⚠</span>
-            {PAINT_UNTICKED}
+            {t(PAINT_UNTICKED)}
           </span>
         )}
       </span>

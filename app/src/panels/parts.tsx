@@ -1,3 +1,4 @@
+import { useUiText } from "../lib/uiText";
 import {
   useEffect,
   useRef,
@@ -100,11 +101,12 @@ const CHIP_CLASS: Record<Source, string> = {
  * marks what its own text says apart from what the initializers place and the scripts add.
  */
 export function SourceChip({ source, title }: { source: Source; title?: string }) {
+  const t = useUiText();
   const split = useFileSessionStore((s) => splitsBySource(s.kind));
   if (!split) return null;
   return (
-    <span className={CHIP_CLASS[source]} title={title}>
-      {source}
+    <span className={CHIP_CLASS[source]} title={title ? t(title) : undefined}>
+      {t(source)}
     </span>
   );
 }
@@ -136,13 +138,14 @@ export function FilterField({
   value: string;
   onChange: (value: string) => void;
 } & Omit<ComponentProps<"input">, "value" | "onChange">) {
+  const t = useUiText();
   return (
     <input
       {...input}
       className="filter-input"
       type="search"
-      aria-label={label}
-      placeholder={label}
+      aria-label={t(label)}
+      placeholder={t(label)}
       value={value}
       onChange={(e) => onChange(e.target.value)}
     />

@@ -1,3 +1,4 @@
+import { Ui, useUiText } from "../lib/uiText";
 import { clanMenuItem, nextFreeClan } from "../lib/marauder";
 import { useWormholePairAction } from "../store/bypassSelectors";
 import { useEditorStore } from "../store/editorStore";
@@ -27,19 +28,20 @@ export function CountedButton({
   refusal?: string | null;
   className?: string;
 }) {
+  const t = useUiText();
   return (
     <button
       type="button"
       role={itemRole}
       className={className}
       disabled={count === 0 || refusal !== null}
-      title={refusal ?? undefined}
+      title={refusal ? t(refusal) : undefined}
       onClick={() => {
         dismiss?.();
         void run();
       }}
     >
-      {label} ({count})
+      {t(label)} ({count})
     </button>
   );
 }
@@ -52,6 +54,7 @@ export function ArrangeButton({
   dismiss,
   itemRole,
 }: BulkHost & { ids: readonly number[]; label: string; className?: string }) {
+  const t = useUiText();
   const arrange = useArrange(ids);
   if (arrange === null) return null;
   return (
@@ -60,13 +63,13 @@ export function ArrangeButton({
       role={itemRole}
       className={className}
       disabled={arrange.refusal !== null}
-      title={arrange.refusal ?? undefined}
+      title={arrange.refusal ? t(arrange.refusal) : undefined}
       onClick={() => {
         dismiss?.();
         arrange.run();
       }}
     >
-      {label}
+      {t(label)}
     </button>
   );
 }
@@ -111,6 +114,7 @@ export function WormholePairButton({
   dismiss,
   itemRole,
 }: BulkHost & { a: number; b: number; className?: string }) {
+  const t = useUiText();
   const linkWormholePair = useEditorStore((s) => s.linkWormholePair);
   const unlinkWormholePair = useEditorStore((s) => s.unlinkWormholePair);
   const action = useWormholePairAction(a, b);
@@ -126,7 +130,7 @@ export function WormholePairButton({
         void run(a, b);
       }}
     >
-      {action === "link" ? "Link as wormhole pair" : "Unlink wormhole pair"}
+      {t(action === "link" ? "Link as wormhole pair" : "Unlink wormhole pair")}
     </button>
   );
 }
@@ -150,7 +154,7 @@ export function SwapSystemsButton({
         void swapSystems(a, b);
       }}
     >
-      Swap systems
+      <Ui text="Swap systems" />
     </button>
   );
 }

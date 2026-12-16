@@ -1,3 +1,4 @@
+import { Ui, useUiText, useUiLanguage } from "../../../lib/uiText";
 import { useMemo, useState } from "react";
 import { FlagsBlock } from "../flags/FlagsBlock";
 import type { CountryNode } from "../../../generated/CountryNode";
@@ -228,7 +229,7 @@ function MapColorFields({ country }: { country: CountryNode }) {
           <EditRow label="Fill">
             <FlagColourText swatch={swatch(fill)} source="flag secondary" />
           </EditRow>
-          <EditNote>The map uses the flag&apos;s primary and secondary colours.</EditNote>
+          <EditNote><Ui text="The map uses the flag\'s primary and secondary colours." /></EditNote>
         </>
       )}
       {reason === undefined ? (
@@ -303,14 +304,16 @@ function Government({ id }: { id: number }) {
 }
 
 function About({ country }: { country: CountryNode }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const systemName = useGalaxyStore((s) => s.systemName);
   const capital = country.capital_system;
   return (
     <>
-      <div className="edit-block-title ins-about">About</div>
+      <div className="edit-block-title ins-about">{t("About")}</div>
       <Properties>
         {capital === null ? (
-          <PropertyRow label="Capital">none</PropertyRow>
+          <PropertyRow label="Capital">{t("none")}</PropertyRow>
         ) : (
           <LinkRow
             label="Capital"
@@ -320,7 +323,7 @@ function About({ country }: { country: CountryNode }) {
             {systemName(capital)}
           </LinkRow>
         )}
-        <PropertyRow label="Systems">{counted(country.system_count, "system")}</PropertyRow>
+        <PropertyRow label="Systems">{zh ? `${country.system_count} 个恒星系` : counted(country.system_count, "system")}</PropertyRow>
         {country.preftl_age !== undefined && <Age age={country.preftl_age} />}
         <Government id={country.id} />
       </Properties>

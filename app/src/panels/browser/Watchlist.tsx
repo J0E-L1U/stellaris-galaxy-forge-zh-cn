@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import { useState } from "react";
 import { toCss } from "../../lib/visual/color";
 import { shownLabel, unpinLabel, type WatchEntry } from "../../lib/watchlist";
@@ -81,14 +82,15 @@ function WatchSection({
 }
 
 function PinField() {
+  const t = useUiText();
   const pin = useWatchlistStore((s) => s.pin);
   const [text, setText] = useState("");
   return (
     <input
       type="search"
       className="filter-input watch-add"
-      placeholder="Pin a search…"
-      aria-label="Pin a search"
+      placeholder={t("Pin a search…")}
+      aria-label={t("Pin a search")}
       autoComplete="off"
       value={text}
       onChange={(e) => setText(e.currentTarget.value)}
@@ -104,6 +106,8 @@ function PinField() {
 
 /** Searches kept across saves, each ringing what it finds on the map in its own colour. */
 export function Watchlist() {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const entries = useWatchlistStore((s) => s.entries);
   const results = useWatchlistStore((s) => s.results);
   const systems = useGalaxyStore((s) => s.systems);
@@ -119,14 +123,14 @@ export function Watchlist() {
       <PinField />
       {entries.length > 0 && (
         <div className="watch-bar muted">
-          <span>{counted(entries.length, "search", "searches")} pinned</span>
+          <span>{zh ? `已固定 ${entries.length} 项搜索` : `${counted(entries.length, "search", "searches")} pinned`}</span>
           <button type="button" className="link" onClick={() => clear()}>
-            Clear all
+            {t("Clear all")}
           </button>
         </div>
       )}
       {entries.length === 0 ? (
-        <div className="muted">{WATCHLIST_EMPTY}</div>
+        <div className="muted">{t(WATCHLIST_EMPTY)}</div>
       ) : (
         entries.map((entry) => (
           <WatchSection key={entry.query} entry={entry} rows={rowsOf(entry)} collapse={collapse} />

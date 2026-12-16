@@ -1,3 +1,4 @@
+import { useUiText } from "../lib/uiText";
 import { choiceOf, type Choice } from "../lib/toolCopy";
 
 /** A drop-down over `choices`; it reports a choice, never the text the element hands back. */
@@ -14,10 +15,11 @@ export function Select<T extends string>({
   className?: string;
   label?: string;
 }) {
+  const t = useUiText();
   return (
     <select
       className={className}
-      aria-label={label}
+      aria-label={label ? t(label) : undefined}
       value={value}
       onChange={(e) => {
         const chosen = choiceOf(choices, e.target.value);
@@ -26,7 +28,7 @@ export function Select<T extends string>({
     >
       {choices.map((choice) => (
         <option key={choice.value} value={choice.value}>
-          {choice.label}
+          {t(choice.label)}
         </option>
       ))}
     </select>

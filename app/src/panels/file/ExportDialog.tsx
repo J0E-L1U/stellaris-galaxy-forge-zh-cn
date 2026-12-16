@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import type { FormEvent } from "react";
 import type { ExportReport } from "../../generated/ExportReport";
 import type { ScenarioProfile } from "../../generated/ScenarioProfile";
@@ -38,51 +39,51 @@ export function ExportReportRows({
   const homes = homeInitializerLines(report, nameOf, profile);
   return (
     <dl className="export-report">
-      <dt>Seats</dt>
+      <dt><Ui text="Seats" /></dt>
       <dd>{seatsSummary(report, nameOf)}</dd>
-      <dt>Systems</dt>
+      <dt><Ui text="Systems" /></dt>
       <dd>
         {report.by_category.map((c) => `${CATEGORY_LABELS[c.category]} ${c.systems}`).join(" · ")}
       </dd>
       {fallen !== null && (
         <>
-          <dt>Fallen empires</dt>
+          <dt><Ui text="Fallen empires" /></dt>
           <dd>{fallen}</dd>
         </>
       )}
       {omitted.length > 0 && (
         <>
-          <dt>Left out</dt>
+          <dt><Ui text="Left out" /></dt>
           <dd>{omitted.join(" ")}</dd>
         </>
       )}
       {counts !== null && (
         <>
-          <dt>Counts</dt>
+          <dt><Ui text="Counts" /></dt>
           <dd>{counts}</dd>
         </>
       )}
       {dropped !== null && (
         <>
-          <dt>Not carried over</dt>
+          <dt><Ui text="Not carried over" /></dt>
           <dd>{dropped}</dd>
         </>
       )}
       {needs !== "" && (
         <>
-          <dt>Needs</dt>
+          <dt><Ui text="Needs" /></dt>
           <dd>{needs}</dd>
         </>
       )}
       {homes.review !== "" && (
         <>
-          <dt>Home initializers to review</dt>
+          <dt><Ui text="Home initializers to review" /></dt>
           <dd>{homes.review}</dd>
         </>
       )}
       {homes.replaced.length > 0 && (
         <>
-          <dt>Home initializers replaced</dt>
+          <dt><Ui text="Home initializers replaced" /></dt>
           <dd>{homes.replaced.join(" ")}</dd>
         </>
       )}
@@ -112,10 +113,10 @@ export function ExportForm({
       actions={
         <>
           <button type="button" onClick={() => void confirmExport(null)}>
-            Cancel
+            <Ui text="Cancel" />
           </button>
           <button type="submit" className="primary">
-            Export
+            <Ui text="Export" />
           </button>
         </>
       }

@@ -71,7 +71,7 @@ export function TextField(props: TextFieldProps) {
         id={props.id}
         step={props.kind === "number" ? (props.step ?? 1) : undefined}
         aria-label={t(props.label)}
-        placeholder={props.placeholder}
+        placeholder={props.placeholder ? t(props.placeholder) : undefined}
         disabled={disabled}
         value={draft ?? props.display ?? shown}
         onFocus={() => {
@@ -259,9 +259,10 @@ export function EditNote({
   title?: string;
   warn?: boolean;
 }) {
+  const t = useUiText();
   return (
-    <div className={classes("edit-note", warn && "warn")} title={title}>
-      {children}
+    <div className={classes("edit-note", warn && "warn")} title={title ? t(title) : undefined}>
+      {typeof children === "string" ? t(children) : children}
     </div>
   );
 }

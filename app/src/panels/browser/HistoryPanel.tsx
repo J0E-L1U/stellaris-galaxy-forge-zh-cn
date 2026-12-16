@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import type { HistoryEntry } from "../../generated/HistoryEntry";
 import { nextUndo, useEditorStore } from "../../store/editorStore";
 import { useFileSessionStore } from "../../store/fileSessionStore";
@@ -37,9 +38,9 @@ ${applied ? "Undo back to" : "Redo forward to"} #${entry.seq}`}
   };
   return (
     <div className="history">
-      <h3>Changes</h3>
+      <h3><Ui text="Changes" /></h3>
       {history.undo.length === 0 && history.redo.length === 0 ? (
-        <div className="muted">No changes yet.</div>
+        <div className="muted"><Ui text="No changes yet." /></div>
       ) : (
         <ul className="history-list">
           {history.undo.map((entry) => row(entry, true))}

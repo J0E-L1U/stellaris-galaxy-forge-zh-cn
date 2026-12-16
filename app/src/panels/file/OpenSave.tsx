@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import {
   useEffect,
   useRef,
@@ -61,6 +62,7 @@ function screenLists(s: OpenScreenState) {
  * `footnote` goes under the buttons.
  */
 export function OpenSave({ modal = false, footnote }: { modal?: boolean; footnote?: ReactNode }) {
+  const t = useUiText();
   const pickAndOpen = useFileSessionStore((s) => s.pickAndOpen);
   const requestOpen = useFileSessionStore((s) => s.requestOpen);
   const hide = useLayoutStore((s) => s.hideOpenDialog);
@@ -179,7 +181,7 @@ export function OpenSave({ modal = false, footnote }: { modal?: boolean; footnot
   const body = (
     <>
       <div className="dialog-head">
-        <h1>Open</h1>
+        <h1>{t("Open")}</h1>
         {modal && (
           <button
             type="button"
@@ -196,7 +198,7 @@ export function OpenSave({ modal = false, footnote }: { modal?: boolean; footnot
           ref={field}
           type="search"
           className="open-field"
-          placeholder="Filter by empire, campaign, file, scenario or mod"
+          placeholder={t("Filter by empire, campaign, file, scenario or mod")}
           value={lists.filter}
           autoComplete="off"
           role="combobox"
@@ -216,7 +218,7 @@ export function OpenSave({ modal = false, footnote }: { modal?: boolean; footnot
             className={idle ? "open-list" : "open-list busy"}
             id="open-list"
             role="listbox"
-            aria-label="Documents to open"
+            aria-label={t("Documents to open")}
             aria-busy={!idle}
           >
             {sections.map((s) => (

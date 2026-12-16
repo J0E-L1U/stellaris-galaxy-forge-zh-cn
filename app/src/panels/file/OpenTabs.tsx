@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { useRef, type KeyboardEvent, type ReactNode } from "react";
 import type { Tab } from "../../lib/openRows";
 import { listStep } from "../gridKeys";
@@ -11,6 +12,7 @@ function tabId(tab: Tab["id"]): string {
 }
 
 export function TabRail({ tabs, onPick }: { tabs: Tab[]; onPick: (tab: Tab["id"]) => void }) {
+  const t = useUiText();
   const chosen = useOpenScreenStore((s) => s.tab);
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const onKeyDown = (e: KeyboardEvent, at: number) => {
@@ -22,7 +24,7 @@ export function TabRail({ tabs, onPick }: { tabs: Tab[]; onPick: (tab: Tab["id"]
     buttons.current[next]?.focus();
   };
   return (
-    <div className="open-rail" role="tablist" aria-label="Show" aria-orientation="vertical">
+    <div className="open-rail" role="tablist" aria-label={t("Show")} aria-orientation="vertical">
       {tabs.map((tab, i) => (
         <button
           key={tab.id}
@@ -41,7 +43,7 @@ export function TabRail({ tabs, onPick }: { tabs: Tab[]; onPick: (tab: Tab["id"]
           onClick={() => onPick(tab.id)}
           onKeyDown={(e) => onKeyDown(e, i)}
         >
-          <span>{tab.label}</span>
+          <span>{t(tab.label)}</span>
           <span className="open-rail-count">{tab.count}</span>
         </button>
       ))}

@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import { fileName } from "../../lib/paths";
 import { useFileSessionStore } from "../../store/fileSessionStore";
 import { Dialog, DialogFrame } from "../Dialog";
@@ -22,7 +23,9 @@ function OpenAsDialog({
   onScenario: () => void;
   onCancel: () => void;
 }) {
-  const heading = onSave ? `Open ${fileName(path)}` : `Open ${fileName(path)} as a scenario`;
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
+  const heading = zh ? (onSave ? `打开 ${fileName(path)}` : `将 ${fileName(path)} 作为剧本打开`) : onSave ? `Open ${fileName(path)}` : `Open ${fileName(path)} as a scenario`;
   return (
     <Dialog
       className="dialog"
@@ -43,11 +46,11 @@ function OpenAsDialog({
         actions={
           <>
             <button type="button" onClick={onCancel}>
-              Cancel
+              {t("Cancel")}
             </button>
             {!onSave && (
               <button type="submit" className="primary">
-                Continue
+                {t("Continue")}
               </button>
             )}
           </>
@@ -56,15 +59,15 @@ function OpenAsDialog({
         {onSave ? (
           <>
             <button type="button" className="mode-choice" onClick={onSave}>
-              <span className="mode-name">Edit as save</span>
+              <span className="mode-name">{t("Edit as save")}</span>
               <span className="muted">
-                Edit the galaxy in the save itself, with its empires, fleets and planets.
+                {t("Edit the galaxy in the save itself, with its empires, fleets and planets.")}
               </span>
             </button>
-            <div className="mode-group" aria-label="Edit as scenario">
+            <div className="mode-group" aria-label={t("Edit as scenario")}>
               <button type="button" className="mode-choice" onClick={onScenario}>
-                <span className="mode-name">Edit as scenario</span>
-                <span className="muted">{AS_SCENARIO}</span>
+                <span className="mode-name">{t("Edit as scenario")}</span>
+                <span className="muted">{t(AS_SCENARIO)}</span>
               </button>
               <div className="mode-option">
                 <PaintChoice />
@@ -73,7 +76,7 @@ function OpenAsDialog({
           </>
         ) : (
           <>
-            <p className="muted">{AS_SCENARIO}</p>
+            <p className="muted">{t(AS_SCENARIO)}</p>
             <PaintChoice />
           </>
         )}

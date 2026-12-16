@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import type { CSSProperties } from "react";
 import { documentCapabilities } from "../../lib/capabilities";
 import {
@@ -37,6 +38,7 @@ const TRACK_MARKS = {
  * and its default angle marked.
  */
 export function TiltControl() {
+  const t = useUiText();
   const shown = useTiltShown();
   const tilt = useToolStore((s) => s.tilt);
   const setTilt = useToolStore((s) => s.setTilt);
@@ -46,13 +48,13 @@ export function TiltControl() {
     <div className="tilt-control">
       <label
         className="tilt-slider pop-surface"
-        title="Tilt the map to see how high each system sits. Double-click to lay it flat."
+        title={t("Tilt the map to see how high each system sits. Double-click to lay it flat.")}
       >
-        Tilt
+        {t("Tilt")}
         <span className="tilt-track" style={TRACK_MARKS}>
           <span className="tilt-band" aria-hidden="true" />
           <span className="tilt-game" title="Stellaris's default camera angle">
-            Stellaris
+            {t("Stellaris")}
           </span>
           <input
             type="range"
@@ -64,7 +66,7 @@ export function TiltControl() {
             onPointerUp={settle}
             onKeyUp={settle}
             onDoubleClick={() => setTilt(0)}
-            aria-label="Tilt"
+            aria-label={t("Tilt")}
           />
         </span>
         <span className="tilt-value">{tilt}°</span>

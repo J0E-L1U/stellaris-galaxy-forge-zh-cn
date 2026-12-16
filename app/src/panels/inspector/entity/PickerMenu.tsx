@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import {
   useEffect,
   useLayoutEffect,
@@ -225,6 +226,7 @@ export function PickerMenu<R, C extends string, T, X, G extends PickTarget>({
   /** Drawn in place of the line saying what was added. */
   notice?: ReactNode;
 }) {
+  const t = useUiText();
   const { store: usePicker, item, variants = false } = kind;
   const { name, searchName, placeholder, chipsName, reading, noneMatch } = kind.words;
   const onAdd = (row: R, button: number) => kind.onAdd(row, button, extra);
@@ -297,7 +299,7 @@ export function PickerMenu<R, C extends string, T, X, G extends PickTarget>({
       ref={root}
       style={{ height }}
       role="group"
-      aria-label={name}
+      aria-label={t(name)}
       onKeyDown={onKey}
       onMouseLeave={() => setHovered(null)}
     >
@@ -305,8 +307,8 @@ export function PickerMenu<R, C extends string, T, X, G extends PickTarget>({
         <input
           ref={search}
           type="search"
-          aria-label={searchName}
-          placeholder={placeholder}
+          aria-label={t(searchName)}
+          placeholder={t(placeholder)}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -314,11 +316,11 @@ export function PickerMenu<R, C extends string, T, X, G extends PickTarget>({
           }}
         />
         <button type="button" className="dp-done" onClick={() => close()}>
-          Done
+          {t("Done")}
         </button>
       </div>
       {chips.length > 0 && (
-        <div className="dp-chips" role="group" aria-label={chipsName}>
+        <div className="dp-chips" role="group" aria-label={t(chipsName)}>
           {chipLine(chips).map((place) =>
             "menu" in place ? (
               <ChipDropDown
@@ -336,7 +338,7 @@ export function PickerMenu<R, C extends string, T, X, G extends PickTarget>({
                 aria-pressed={chip === place.chip.chip}
                 onClick={() => pickChip(place.chip.chip)}
               >
-                {place.chip.label}
+                {t(place.chip.label)}
               </button>
             ),
           )}
@@ -350,15 +352,15 @@ export function PickerMenu<R, C extends string, T, X, G extends PickTarget>({
           </div>
         ))}
       <div className="dp-list">
-        {sections === null && <div className="dp-empty muted">{reading}</div>}
+        {sections === null && <div className="dp-empty muted">{t(reading)}</div>}
         {sections !== null && flat.length === 0 && (
-          <div className="dp-empty muted">{noneMatch}</div>
+          <div className="dp-empty muted">{t(noneMatch)}</div>
         )}
         {(sections ?? []).map((section) => (
           <div key={section.title}>
             {section.title !== "" && (
               <div className="dp-group">
-                {section.title} · {section.rows.length}
+                {t(section.title)} · {section.rows.length}
               </div>
             )}
             {section.rows.map((row) => {
@@ -407,6 +409,7 @@ export function PickerOpener({
   needsGameData: string;
   onOpen: () => void;
 }) {
+  const t = useUiText();
   const ready = useGameDataStore((s) => s.status === "ready");
   return (
     <div className="pl-dep-add">
@@ -414,10 +417,10 @@ export function PickerOpener({
         type="button"
         className="edit-field dp-open"
         disabled={!ready}
-        title={ready ? title : needsGameData}
+        title={t(ready ? title : needsGameData)}
         onClick={onOpen}
       >
-        {label}
+        {t(label)}
       </button>
     </div>
   );

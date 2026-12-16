@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { useEffect, useRef, useState } from "react";
 import { errorMessage } from "../../api/ipc";
 import type { SearchHit } from "../../generated/SearchHit";
@@ -235,6 +236,7 @@ const PLACEHOLDER: Record<DocumentKind, string> = {
 };
 
 function SearchPanel() {
+  const t = useUiText();
   const kind = useFileSessionStore((s) => s.kind);
   const recent = useEditorStore((s) => s.recentHits);
   const ringed = useEditorStore((s) => s.searchRings.length);
@@ -360,7 +362,7 @@ function SearchPanel() {
         type="search"
         className="palette-field"
         placeholder={wide ? placeholder : ""}
-        aria-label="Search"
+        aria-label={t("Search")}
         title={wide ? "Tab filters by kind" : "Search (F)"}
         value={query}
         autoComplete="off"
@@ -409,8 +411,8 @@ function SearchPanel() {
           <button
             type="button"
             className="search-clear"
-            aria-label="Clear the search"
-            title="Clear the search"
+            aria-label={t("Clear the search")}
+            title={t("Clear the search")}
             tabIndex={-1}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {

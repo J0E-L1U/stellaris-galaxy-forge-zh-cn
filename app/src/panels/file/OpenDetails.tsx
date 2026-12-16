@@ -1,3 +1,4 @@
+import { Ui, useUiText } from "../../lib/uiText";
 import { useState, type ReactNode } from "react";
 import { useShallow } from "zustand/react/shallow";
 import type { CampaignListing } from "../../generated/CampaignListing";
@@ -78,9 +79,10 @@ function Facts({ facts }: { facts: Fact[] }) {
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
+  const t = useUiText();
   return (
     <section className="od-block">
-      <h3>{title}</h3>
+      <h3>{t(title)}</h3>
       {children}
     </section>
   );
@@ -136,7 +138,7 @@ function MetaHead({ meta, fallback }: { meta: SaveMeta | null; fallback: string 
           ]}
         />
       )}
-      {!meta && <div className="od-soft">The save's header could not be read.</div>}
+      {!meta && <div className="od-soft"><Ui text="The save's header could not be read." /></div>}
     </header>
   );
 }
@@ -324,8 +326,8 @@ function EmpireTable({ listing }: { listing: ScenarioListing }) {
         <thead>
           <tr>
             <th />
-            <th>Default</th>
-            <th>Up to</th>
+            <th><Ui text="Default" /></th>
+            <th><Ui text="Up to" /></th>
           </tr>
         </thead>
         <tbody>
@@ -414,7 +416,7 @@ function RecentDetails({ doc, missing }: { doc: RecentDoc; missing: boolean }) {
         {doc.subtitle && <div className="od-soft">{doc.subtitle}</div>}
         {doc.kind === "scenario" && <PaintFact path={doc.path} listings={null} />}
       </header>
-      {missing && <Warning>The file was not found the last time it was opened.</Warning>}
+      {missing && <Warning><Ui text="The file was not found the last time it was opened." /></Warning>}
       <Block title="File">
         <Facts
           facts={[
@@ -454,7 +456,7 @@ function RowDetails({ row }: { row: Row }) {
 export function OpenDetails({ row }: { row: Row | undefined }) {
   return (
     <aside className="open-details" aria-label="Details">
-      {row ? <RowDetails row={row} /> : <p className="od-soft">Nothing selected.</p>}
+      {row ? <RowDetails row={row} /> : <p className="od-soft"><Ui text="Nothing selected." /></p>}
     </aside>
   );
 }

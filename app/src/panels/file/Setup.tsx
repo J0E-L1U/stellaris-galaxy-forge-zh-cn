@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import { open } from "@tauri-apps/plugin-dialog";
 import { useEffect, useRef, useState } from "react";
 import { LOCATE_USER_DIR, lacksPlayset, USER_DIR_LABEL, userDirShown } from "../../lib/userDir";
@@ -17,6 +18,9 @@ const EXPLANATION =
 
 /** First launch: the one card that decides whether game data is read, before anything is. */
 export function Setup() {
+  const t = useUiText();
+  const uiLanguage = useUiLanguage((s) => s.language);
+  const setUiLanguage = useUiLanguage((s) => s.setLanguage);
   const language = useGameDataStore((s) => s.language);
   const setLanguage = useGameDataStore((s) => s.setLanguage);
   const status = useGameDataStore((s) => s.status);
@@ -61,7 +65,7 @@ export function Setup() {
         }}
       >
         <h1>
-          {notFound ? "Stellaris was not found" : "Before you start"}{" "}
+          {t(notFound ? "Stellaris was not found" : "Before you start")}{" "}
           <HelpLink place="gameDataSetup" topic="Game data" />
         </h1>
         {notFound && error && <div className="error-box">{error}</div>}
@@ -72,39 +76,39 @@ export function Setup() {
             onChange={(e) => setWanted(e.currentTarget.checked)}
           />
           <span>
-            <b>Load Stellaris game data</b>
-            <span className="setup-why">{EXPLANATION}</span>
+            <b>{t("Load Stellaris game data")}</b>
+            <span className="setup-why">{t(EXPLANATION)}</span>
           </span>
         </label>
         <div className="setup-install">
-          <span className="muted setup-label">Install</span>
+          <span className="muted setup-label">{t("Install")}</span>
           <span className="setup-path">
-            {installPath ?? <span className="muted">found automatically when you continue</span>}
+            {installPath ?? <span className="muted">{t("found automatically when you continue")}</span>}
           </span>
-          {notFound && <span className="warn">not found</span>}
+          {notFound && <span className="warn">{t("not found")}</span>}
           <button type="button" className="link" onClick={() => void change()}>
-            {notFound ? "Locate Stellaris…" : "Change install…"}
+            {t(notFound ? "Locate Stellaris…" : "Change install…")}
           </button>
         </div>
         <div className="setup-install">
-          <span className="muted setup-label">{USER_DIR_LABEL}</span>
+          <span className="muted setup-label">{t(USER_DIR_LABEL)}</span>
           <span className="setup-path">
             {shownDir?.path ?? (
               <span className="muted">
-                {summary ? "none found" : "found automatically when you continue"}
+                {t(summary ? "none found" : "found automatically when you continue")}
               </span>
             )}
           </span>
           {shownDir?.note && <span className="muted">{shownDir.note}</span>}
-          {noPlayset && <span className="warn">no mods found</span>}
+          {noPlayset && <span className="warn">{t("no mods found")}</span>}
           {!loading && (
             <button type="button" className="link" onClick={() => void changeUserDir()}>
-              {noPlayset ? `${LOCATE_USER_DIR}…` : "Change folder…"}
+              {t(noPlayset ? `${LOCATE_USER_DIR}…` : "Change folder…")}
             </button>
           )}
           {!loading && userDir !== undefined && (
             <button type="button" className="link" onClick={() => void forgetUserDir()}>
-              Use the default folder
+              {t("Use the default folder")}
             </button>
           )}
         </div>
@@ -129,10 +133,17 @@ export function Setup() {
             ))}
           </select>
         </div>
+        <div className="setup-install">
+          <label className="muted setup-label" htmlFor="ui-language">Interface language / 界面语言</label>
+          <select id="ui-language" value={uiLanguage} onChange={(e) => setUiLanguage(e.currentTarget.value === "simp_chinese" ? "simp_chinese" : "english")}>
+            <option value="english">English</option>
+            <option value="simp_chinese">简体中文</option>
+          </select>
+        </div>
         <div className="dialog-actions">
-          <span className="hint">You can change this later under Game data in the status bar.</span>
+          <span className="hint">{t("You can change this later under Game data in the status bar.")}</span>
           <button type="submit" ref={go} disabled={status === "loading"}>
-            Continue
+            {t("Continue")}
           </button>
         </div>
       </form>

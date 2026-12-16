@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { useMemo } from "react";
 import type { ScenarioOwners } from "../../generated/ScenarioOwners";
 import type { Territory } from "../../generated/Territory";
@@ -161,6 +162,7 @@ const TERRITORY_NEEDS_GAME_DATA = needsGameData(
  * station or fleet stands in. A scenario lists the territories its scripts hand out instead.
  */
 export function Empires() {
+  const t = useUiText();
   const scripted = useCanEdit("scripted_owners");
   const mapColors = useCanEdit("map_colors");
   const ready = useGameDataStore((s) => s.status === "ready");
@@ -183,14 +185,14 @@ export function Empires() {
   );
   const summary = scenarioOwners ? territorySummary(scenarioOwners) : null;
 
-  if (groups.length === 0) return <div className="muted">{emptyText(scripted, ready)}</div>;
+  if (groups.length === 0) return <div className="muted">{t(emptyText(scripted, ready))}</div>;
   return (
     <div className="browser">
       {scripted && <div className="browser-note src">{TERRITORY_NOTE}</div>}
       {groups.map((group) => (
         <Group
           key={group.key}
-          label={group.label}
+          label={t(group.label)}
           count={group.rows.length}
           open={!collapse.collapsed(group.key, group.key === "other")}
           onToggle={() => collapse.toggle(group.key)}

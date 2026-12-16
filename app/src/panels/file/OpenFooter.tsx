@@ -1,3 +1,4 @@
+import { Ui, useUiText } from "../../lib/uiText";
 import type { ReactNode } from "react";
 import { footerOpens, type FooterOpen, type OpenLists, type Row } from "../../lib/openRows";
 import { useOpenScreenStore } from "../../store/openScreenStore";
@@ -25,6 +26,7 @@ export function OpenFooter({
   onAsScenario: (path: string) => void;
   children?: ReactNode;
 }) {
+  const t = useUiText();
   const paintMod = usePaintModStore((s) => s.paintMod);
   const footer = footerOpens(row, lists, paintMod);
   const open = (target: FooterOpen | null) => {
@@ -36,10 +38,10 @@ export function OpenFooter({
     <div className="dialog-foot">
       <div className="open-actions">
         <button type="button" onClick={onNewScenario}>
-          New scenario…
+          {t("New scenario…")}
         </button>
         <button type="button" onClick={onBrowse}>
-          Browse…
+          <Ui text="Browse…" />
         </button>
         <span className="spacer" />
         {footer.asScenario && (
@@ -50,13 +52,13 @@ export function OpenFooter({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => open(footer.asScenario)}
           >
-            Open as scenario
+            {t("Open as scenario")}
           </button>
         )}
         {footer.forPaint && (
           <button
             type="button"
-            title="Edit it for the Paint a Galaxy mod"
+            title={t("Edit it for the Paint a Galaxy mod")}
             aria-disabled={!idle}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
@@ -65,7 +67,7 @@ export function OpenFooter({
               }
             }}
           >
-            Open for Paint a Galaxy
+            {t("Open for Paint a Galaxy")}
           </button>
         )}
         <button
@@ -76,7 +78,7 @@ export function OpenFooter({
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => open(footer.open)}
         >
-          Open
+          {t("Open")}
         </button>
       </div>
       {children}

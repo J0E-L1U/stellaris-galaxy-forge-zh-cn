@@ -1,3 +1,4 @@
+import { Ui } from "../../../../lib/uiText";
 import { Fragment, useState, type MouseEvent, type ReactNode } from "react";
 import type { CountRange } from "../../../../generated/CountRange";
 import type { PlanetSummary } from "../../../../generated/PlanetSummary";
@@ -269,7 +270,7 @@ export function PlanetSection({ details }: { details: SystemDetails }) {
   const openView =
     enterable && !inView ? (
       <button type="button" className="link" onClick={() => enterSystem(details.id)}>
-        Show in system view
+        <Ui text="Show in system view" />
       </button>
     ) : undefined;
   return (
@@ -287,7 +288,7 @@ export function PlanetSection({ details }: { details: SystemDetails }) {
           <div className="ins-total wide">
             <SystemIcon />
             <span>
-              <span className="l1">System total</span>
+              <span className="l1"><Ui text="System total" /></span>
               <span className="l2">
                 {total}
                 <SizeAndPops size={null} pops={totals.pops} />

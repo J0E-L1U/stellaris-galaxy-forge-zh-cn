@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import type { ScenarioProfile } from "../../generated/ScenarioProfile";
 import { useFileSessionStore } from "../../store/fileSessionStore";
@@ -95,6 +96,7 @@ const ARROW: Record<string, number | undefined> = {
 
 /** The two ways to start, as a radio group: arrows move the choice, Enter and Space take it. */
 export function RouteCards({ route, onRoute }: { route: Route; onRoute: (route: Route) => void }) {
+  const t = useUiText();
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = ARROW[e.key];
     if (step === undefined) return;
@@ -106,7 +108,7 @@ export function RouteCards({ route, onRoute }: { route: Route; onRoute: (route: 
   };
 
   return (
-    <div className="route-cards" role="radiogroup" aria-label="How to start" onKeyDown={onKeyDown}>
+    <div className="route-cards" role="radiogroup" aria-label={t("How to start")} onKeyDown={onKeyDown}>
       {ROUTES.map((r) => (
         <button
           key={r.id}
@@ -119,9 +121,9 @@ export function RouteCards({ route, onRoute }: { route: Route; onRoute: (route: 
         >
           <span className="route-head">
             {glyphOf(r.id)}
-            <span className="route-title">{r.title}</span>
+            <span className="route-title">{t(r.title)}</span>
           </span>
-          <span className="muted">{r.copy}</span>
+          <span className="muted">{t(r.copy)}</span>
         </button>
       ))}
     </div>
@@ -130,11 +132,12 @@ export function RouteCards({ route, onRoute }: { route: Route; onRoute: (route: 
 
 /** What starting from a game save asks of the user before that file exists. */
 export function RouteHelp() {
+  const t = useUiText();
   return (
     <div className="route-help">
       <ol className="route-steps">
         {GAME_STEPS.map((step) => (
-          <li key={step}>{step}</li>
+          <li key={step}>{t(step)}</li>
         ))}
       </ol>
       <PaintChoice />
@@ -158,10 +161,11 @@ function start(route: Route, blank: Blank): void {
 }
 
 export function RouteFoot({ route, blank }: { route: Route; blank: Blank }) {
+  const t = useUiText();
   return (
     <>
       <button type="button" onClick={() => useLayoutStore.getState().hideScenarioDialog()}>
-        Cancel
+        {t("Cancel")}
       </button>
       <button
         type="button"
@@ -169,7 +173,7 @@ export function RouteFoot({ route, blank }: { route: Route; blank: Blank }) {
         disabled={route === "blank" && blank.name === ""}
         onClick={() => start(route, blank)}
       >
-        {ROUTES.find((r) => r.id === route)?.primary}
+        {t(ROUTES.find((r) => r.id === route)?.primary ?? "")}
       </button>
     </>
   );
@@ -183,6 +187,8 @@ export function NewScenarioDialog() {
 
 /** The dialog's form, mounted afresh each time it opens. */
 function NewScenarioForm() {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const hide = useLayoutStore((s) => s.hideScenarioDialog);
   const [route, setRoute] = useState<Route>("blank");
   const [name, setName] = useState(DEFAULT_NAME);
@@ -218,7 +224,7 @@ function NewScenarioForm() {
         {route === "blank" ? (
           <>
             <label className="field">
-              <span>Name</span>
+              <span>{t("Name")}</span>
               <input
                 value={name}
                 required
@@ -227,19 +233,19 @@ function NewScenarioForm() {
               />
             </label>
             <label className="field">
-              <span>Size</span>
+              <span>{t("Size")}</span>
               <select value={preset} onChange={(e) => setPreset(e.currentTarget.value)}>
                 {PRESETS.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.label}
+                    {zh ? `${({tiny:"微型",small:"小型",medium:"中型",large:"大型",huge:"巨型"} as Record<string,string>)[p.id]} · ${p.radius}` : p.label}
                   </option>
                 ))}
-                <option value="custom">Custom</option>
+                <option value="custom">{zh ? "自定义" : "Custom"}</option>
               </select>
             </label>
             {preset === "custom" && (
               <label className="field">
-                <span>Radius</span>
+                <span>{t("Radius")}</span>
                 <input
                   type="number"
                   min={1}
@@ -250,7 +256,7 @@ function NewScenarioForm() {
               </label>
             )}
             <label className="field">
-              <span>Core radius</span>
+              <span>{t("Core radius")}</span>
               <input
                 type="number"
                 min={0}
@@ -260,8 +266,7 @@ function NewScenarioForm() {
               />
             </label>
             <div className="muted">
-              The radius only sizes the canvas until the systems you add give it an extent. The core
-              radius is written to the file and drawn as a ring: keep stars outside it.
+              {zh ? "添加恒星系后，银河系的范围由恒星系决定。银心半径会写入文件并以圆环显示，请将恒星系布置在环外。" : "The radius only sizes the canvas until the systems you add give it an extent. The core radius is written to the file and drawn as a ring: keep stars outside it."}
             </div>
             <PaintChoice />
           </>
