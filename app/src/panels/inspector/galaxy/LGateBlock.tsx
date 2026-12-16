@@ -1,4 +1,4 @@
-import { Ui } from "../../../lib/uiText";
+import { useUiText } from "../../../lib/uiText";
 import type { LGate } from "../../../generated/LGate";
 import type { LGateOutcome } from "../../../generated/LGateOutcome";
 import {
@@ -19,6 +19,7 @@ const OUTCOMES = LGATE_OUTCOMES.map((key) => ({ key, label: LGATE_OUTCOME_LABELS
 
 /** The outcome day one rolled for the L-Cluster, behind Reveal, and editable until a gate opens. */
 export function LGateBlock({ lgate }: { lgate: LGate }) {
+  const t = useUiText();
   const applyOp = useApplyOp();
   const revealed = useLGateStore((s) => s.revealed);
   const reveal = useLGateStore((s) => s.reveal);
@@ -40,12 +41,12 @@ export function LGateBlock({ lgate }: { lgate: LGate }) {
               onPick={(key) => applyOp({ type: "SetLGateOutcome", outcome: key as LGateOutcome })}
             />
             <button type="button" className="link" onClick={() => hide()}>
-              <Ui text={"Hide"} />
+              {t("Hide")}
             </button>
           </span>
         ) : (
           <button type="button" className="link" onClick={() => reveal()}>
-            <Ui text={"Reveal"} />
+            {t("Reveal")}
           </button>
         )}
       </EditRow>

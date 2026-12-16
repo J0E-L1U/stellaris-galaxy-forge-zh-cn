@@ -1,4 +1,4 @@
-import { Ui } from "../../../lib/uiText";
+import { useUiText } from "../../../lib/uiText";
 import type { ReactNode } from "react";
 import type { PlanetSummary } from "../../../generated/PlanetSummary";
 import { bodyClassName } from "../../../lib/details/labels";
@@ -100,6 +100,7 @@ export function BodySelectionView({ entry }: { entry: Entry }) {
 
 /** The summary of `selection`, two or more bodies of one system. */
 function SelectedBodies({ selection }: { selection: BodySelection }) {
+  const t = useUiText();
   const { system } = selection;
   const selectionTargets = usePlanetMoveStore((s) => s.selectionTargets);
   const cut = usePlanetMoveStore((s) => s.cut);
@@ -180,7 +181,7 @@ function SelectedBodies({ selection }: { selection: BodySelection }) {
         <div className="ins-bulk">
           {isCut ? (
             <button type="button" onClick={() => cancelCut()}>
-              <Ui text={"Cancel move"} />
+              {t("Cancel move")}
             </button>
           ) : (
             <button

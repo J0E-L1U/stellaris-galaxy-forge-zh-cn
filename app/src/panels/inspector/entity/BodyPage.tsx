@@ -1,4 +1,4 @@
-import { Ui } from "../../../lib/uiText";
+import { useUiText } from "../../../lib/uiText";
 import { useEffect, useMemo, type ComponentType, type ReactNode } from "react";
 import type { Bounds } from "../../../generated/Bounds";
 import type { DocumentKind } from "../../../generated/DocumentKind";
@@ -79,13 +79,14 @@ function useIsStar(body: PlanetSummary | null): boolean {
 
 /** Opens the system view on body `body` of `system`, unless it can't open or already shows the body selected. */
 function ShowInSystemView({ system, body }: { system: number; body: number }) {
+  const t = useUiText();
   const enterable = useFileSessionStore(canEnterSystem);
   const shown = useBodyShown(system, body);
   const goToBody = useSceneStore((s) => s.goToBody);
   if (!enterable || shown) return null;
   return (
     <button type="button" className="link ins-head-action" onClick={() => goToBody(system, body)}>
-      <Ui text={"Show in system view"} />
+      {t("Show in system view")}
     </button>
   );
 }
