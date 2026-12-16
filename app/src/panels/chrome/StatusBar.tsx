@@ -37,6 +37,11 @@ const DOCUMENT_KIND: Record<string, string> = {
   scenario: "static galaxy scenario",
 };
 
+const ZH_DOCUMENT_KIND: Record<string, string> = {
+  save: "存档",
+  scenario: "静态银河剧本",
+};
+
 const IDLE_HINT =
   `middle-drag to pan · wheel to zoom · WASD/arrows · ${shortcutLabel("fit")} to fit · ` +
   `${shortcutLabel("fitSelection")} fits the selection · ${shortcutLabel("focusSearch")} to search`;
@@ -402,7 +407,7 @@ export function StatusBar() {
         </span>
       )}
       <span className="muted">
-        {meta ? `${meta.date} · ${meta.version}` : language === "simp_chinese" ? (kind === "scenario" ? "静态银河剧本" : "存档") : DOCUMENT_KIND[kind ?? "save"]}
+        {meta ? `${meta.date} · ${meta.version}` : (language === "simp_chinese" ? ZH_DOCUMENT_KIND : DOCUMENT_KIND)[kind ?? "save"]}
       </span>
       <GameDataPanel />
     </footer>
