@@ -40,7 +40,15 @@ import { documentActions, NO_DOCUMENT } from "./gameDataStore.document";
 import { countryNames, forgetNames, nameActions, nameKeys } from "./gameDataStore.names";
 import { PREF_KEYS } from "./prefKeys";
 import { keyedReads, latest } from "./reads";
-import { pathPref, prefField } from "./prefs";
+import { isOneOf, pathPref, prefField } from "./prefs";
+
+/** Game localisation, independent of the editor's interface language. */
+export const GAME_LANGUAGES = ["english", "simp_chinese"] as const;
+export type GameLanguage = (typeof GAME_LANGUAGES)[number];
+export const GAME_LANGUAGE_LABELS: Record<GameLanguage, string> = {
+  english: "English",
+  simp_chinese: "简体中文",
+};
 
 export type GameDataStatus = "idle" | "loading" | "ready" | "error";
 
@@ -108,6 +116,7 @@ export interface GameDataState {
   ambientObjectsPending: boolean;
   /** Why the last read of the ambient objects failed; null before one fails and while one is out. */
   ambientObjectsError: string | null;
+  language: GameLanguage;
   autoLoad: AutoLoad;
   startup: Startup;
   /** The load `start` kicked off, the one the start screen covers. */
@@ -136,6 +145,8 @@ export interface GameDataState {
   /** Answers the setup card: stores the preference and starts the load it asks for. */
   continueSetup(autoLoad: boolean): Promise<void>;
   setAutoLoad(autoLoad: AutoLoad): void;
+  /** Remembers the game language and reloads data already loaded (or failed). */
+  setLanguage(language: GameLanguage): Promise<void>;
   setInstallPath(path: string): void;
   /**
    * Takes `path` as the user folder when it holds mods, a playset or saves, and refuses it
@@ -285,6 +296,11 @@ function isAutoLoad(value: unknown): value is AutoLoad {
 }
 
 const AUTO_LOAD = prefField<AutoLoad>(PREF_KEYS.autoLoad, "ask", isAutoLoad);
+const LANGUAGE = prefField<GameLanguage>(
+  PREF_KEYS.gameLanguage,
+  "english",
+  isOneOf(GAME_LANGUAGES),
+);
 const INSTALL_PATH = pathPref(PREF_KEYS.installPath);
 const USER_DIR = pathPref(PREF_KEYS.userDir);
 
@@ -294,6 +310,7 @@ const userDirPicks = latest();
 export const useGameDataStore = create<GameDataState>((set, get) => ({
   ...UNLOADED,
   ...NO_DOCUMENT,
+  language: "english",
   autoLoad: "ask",
   startup: "pending",
   startupLoad: false,
@@ -303,7 +320,7 @@ export const useGameDataStore = create<GameDataState>((set, get) => ({
 
   async start() {
     const autoLoad = AUTO_LOAD.read();
-    set({ autoLoad });
+    set({ autoLoad, language: LANGUAGE.read() });
     await get().sync();
     if (autoLoad === "ask") {
       set({ startup: "setup" });
@@ -327,6 +344,14 @@ export const useGameDataStore = create<GameDataState>((set, get) => ({
   setAutoLoad(autoLoad) {
     AUTO_LOAD.save(autoLoad);
     set({ autoLoad });
+  },
+
+  async setLanguage(language) {
+    const { status, language: previous } = get();
+    if (status === "loading" || language === previous) return;
+    LANGUAGE.save(language);
+    set({ language });
+    if (status === "ready" || status === "error") await get().load();
   },
 
   setInstallPath(path) {
@@ -368,8 +393,8 @@ export const useGameDataStore = create<GameDataState>((set, get) => ({
       unlisten = await onProgress((progress) => {
         if (get().status === "loading") set({ progress });
       });
-      const { userDir } = get();
-      const summary = await ipc.loadGameData(installPath ?? INSTALL_PATH.read(), userDir);
+      const { userDir, language } = get();
+      const summary = await ipc.loadGameData(installPath ?? INSTALL_PATH.read(), userDir, language);
       if (installPath !== undefined) get().setInstallPath(installPath);
       if (userDir !== undefined && get().userDir === userDir) USER_DIR.save(userDir);
       set({

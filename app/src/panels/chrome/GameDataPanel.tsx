@@ -12,7 +12,11 @@ import {
   USER_DIR_LABEL,
   userDirShown,
 } from "../../lib/userDir";
-import { useGameDataStore } from "../../store/gameDataStore";
+import {
+  GAME_LANGUAGES,
+  GAME_LANGUAGE_LABELS,
+  useGameDataStore,
+} from "../../store/gameDataStore";
 import { HelpLink } from "../HelpLink";
 import { FilterField } from "../parts";
 import "./chrome.css";
@@ -117,6 +121,8 @@ export function GameDataPanel() {
   const summary = useGameDataStore((s) => s.summary);
   const error = useGameDataStore((s) => s.error);
   const progress = useGameDataStore((s) => s.progress);
+  const language = useGameDataStore((s) => s.language);
+  const setLanguage = useGameDataStore((s) => s.setLanguage);
   const autoLoad = useGameDataStore((s) => s.autoLoad);
   const installPath = useGameDataStore((s) => s.installPath);
   const watching = useGameDataStore((s) => s.watching);
@@ -170,6 +176,25 @@ export function GameDataPanel() {
               </>
             )}
             {summary && <ModsSection mods={summary.mods} />}
+            <div className="menu-rule" />
+            <div className="menu-section">Game language / 游戏语言</div>
+            {GAME_LANGUAGES.map((choice) => (
+              <EyeRow
+                key={choice}
+                pressed={choice === language}
+                disabled={status === "loading"}
+                onClick={() => {
+                  dismiss();
+                  void setLanguage(choice);
+                }}
+              >
+                <span>{GAME_LANGUAGE_LABELS[choice]}</span>
+              </EyeRow>
+            ))}
+            {summary?.language_fell_back && (
+              <div className="menu-note warn">Localisation unavailable; using English.</div>
+            )}
+            <div className="menu-note muted">Game names and text only / 仅游戏名称及文本</div>
             <div className="menu-rule" />
             <EyeRow
               pressed={autoLoad === "on"}

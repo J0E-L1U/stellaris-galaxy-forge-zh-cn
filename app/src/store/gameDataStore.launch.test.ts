@@ -108,6 +108,29 @@ describe("launch", () => {
     expect(useGameDataStore.getState().startup).toBe("setup");
   });
 
+  it("remembers Simplified Chinese and uses it on the next launch", async () => {
+    listeners.storage.set("sgf.gameData.autoLoad", '"on"');
+    listeners.storage.set("sgf.gameData.language", '"simp_chinese"');
+    await useGameDataStore.getState().start();
+    expect(useGameDataStore.getState().language).toBe("simp_chinese");
+    expect(mockedIpc.loadGameData).toHaveBeenCalledWith(undefined, undefined, "simp_chinese");
+  });
+
+  it("uses English when the stored game language is invalid", async () => {
+    listeners.storage.set("sgf.gameData.autoLoad", '"on"');
+    listeners.storage.set("sgf.gameData.language", '"unknown"');
+    await useGameDataStore.getState().start();
+    expect(mockedIpc.loadGameData).toHaveBeenCalledWith(undefined, undefined, "english");
+  });
+
+  it("chooses a language on the setup card without loading until Continue", async () => {
+    await useGameDataStore.getState().setLanguage("simp_chinese");
+    expect(listeners.storage.get("sgf.gameData.language")).toBe('"simp_chinese"');
+    expect(mockedIpc.loadGameData).not.toHaveBeenCalled();
+    await useGameDataStore.getState().continueSetup(true);
+    expect(mockedIpc.loadGameData).toHaveBeenCalledWith(undefined, undefined, "simp_chinese");
+  });
+
   it("setAutoLoad stores the choice without touching the load", async () => {
     useGameDataStore.getState().setAutoLoad("on");
     expect(listeners.storage.get("sgf.gameData.autoLoad")).toBe('"on"');
@@ -120,6 +143,6 @@ describe("launch", () => {
     expect(useGameDataStore.getState().installPath).toBe("D:/Games/Stellaris");
     expect(listeners.storage.get("sgf.installPath")).toBe("D:/Games/Stellaris");
     await useGameDataStore.getState().load();
-    expect(mockedIpc.loadGameData).toHaveBeenCalledWith("D:/Games/Stellaris", undefined);
+    expect(mockedIpc.loadGameData).toHaveBeenCalledWith("D:/Games/Stellaris", undefined, "english");
   });
 });

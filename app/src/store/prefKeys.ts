@@ -13,6 +13,7 @@ export const PREF_KEYS = {
   installPath: "sgf.installPath",
   userDir: "sgf.userDir",
   autoLoad: "sgf.gameData.autoLoad",
+  gameLanguage: "sgf.gameData.language",
   inspectorSections: "sgf.inspector.sections",
   dockWidth: "sgf.dock.width",
   dockCollapsed: "sgf.dock.collapsed",

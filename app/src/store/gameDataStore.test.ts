@@ -50,7 +50,7 @@ describe("load", () => {
     expect(state.progress).toBeNull();
     expect(state.error).toBeNull();
     expect(listeners.unlisten).toHaveBeenCalledTimes(1);
-    expect(mockedIpc.loadGameData).toHaveBeenCalledWith(undefined, undefined);
+    expect(mockedIpc.loadGameData).toHaveBeenCalledWith(undefined, undefined, "english");
 
     expect(state.starClasses.get("sc_g")?.texture_key).toBe("star_class:g");
     expect(state.mapColors.get("red")?.map).toBe("#ff0000");
@@ -100,12 +100,20 @@ describe("load", () => {
 
   it("remembers a given install path and reuses it when none is given", async () => {
     await useGameDataStore.getState().load("D:/Games/Stellaris");
-    expect(mockedIpc.loadGameData).toHaveBeenLastCalledWith("D:/Games/Stellaris", undefined);
+    expect(mockedIpc.loadGameData).toHaveBeenLastCalledWith(
+      "D:/Games/Stellaris",
+      undefined,
+      "english",
+    );
     expect(listeners.storage.get("sgf.installPath")).toBe("D:/Games/Stellaris");
 
     useGameDataStore.setState({ ...useGameDataStore.getInitialState() });
     await useGameDataStore.getState().load();
-    expect(mockedIpc.loadGameData).toHaveBeenLastCalledWith("D:/Games/Stellaris", undefined);
+    expect(mockedIpc.loadGameData).toHaveBeenLastCalledWith(
+      "D:/Games/Stellaris",
+      undefined,
+      "english",
+    );
   });
 
   it("a failed load does not remember the path", async () => {
@@ -136,6 +144,34 @@ describe("sync", () => {
     await useGameDataStore.getState().sync();
     expect(useGameDataStore.getState().status).toBe("idle");
     expect(mockedIpc.getStarClasses).not.toHaveBeenCalled();
+  });
+});
+
+describe("game language", () => {
+  it("reloads game data and replaces the cached galaxy names when switching languages", async () => {
+    useGalaxyStore.getState().load(OPEN_RESULT.galaxy);
+    const key = GALAXY_KEYS[0]!;
+    await useGameDataStore.getState().load();
+    expect(useGameDataStore.getState().names.get(key)).toBe(key.replace(/^NAME_/, ""));
+    mockedIpc.loadGameData.mockResolvedValue({
+      ...SUMMARY,
+      generation: SUMMARY.generation + 1,
+      language: "simp_chinese",
+    });
+    mockedIpc.getNames.mockImplementation(async (keys) =>
+      Object.fromEntries(keys.map((k) => [k, "测试星系"])),
+    );
+    await useGameDataStore.getState().setLanguage("simp_chinese");
+    expect(mockedIpc.loadGameData).toHaveBeenLastCalledWith(undefined, undefined, "simp_chinese");
+    expect(useGameDataStore.getState().names.get(key)).toBe("测试星系");
+    expect(listeners.storage.get("sgf.gameData.language")).toBe('"simp_chinese"');
+  });
+
+  it("does not change the language during a load", async () => {
+    useGameDataStore.setState({ status: "loading" });
+    await useGameDataStore.getState().setLanguage("simp_chinese");
+    expect(useGameDataStore.getState().language).toBe("english");
+    expect(mockedIpc.loadGameData).not.toHaveBeenCalled();
   });
 });
 

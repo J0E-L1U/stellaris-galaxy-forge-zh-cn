@@ -66,6 +66,19 @@ mods". Click it to open the panel.
 - Unload clears game data from the app until you load it again. Your
   game files stay as they are.
 
+## Choose the game language
+
+On the setup card or in the Game data panel, choose **Game language / 游戏语言**
+and then **English** or **简体中文** (Simplified Chinese). The editor remembers
+this choice. Changing it while game data is loaded reads the install and the
+playset again, and refreshes the names on the map. If game data is off, the
+choice applies the next time it is loaded.
+
+Game names and other localised game text come from your Stellaris install and
+mods. Missing translations fall back to English, and names saved as literal
+text stay as written. The editor's own menus and controls remain in English.
+Neither the save nor the game installation is changed by the language choice.
+
 ## Keep up with mod updates
 
 While game data is loaded, Galaxy Forge watches the install and mod

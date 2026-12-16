@@ -1,7 +1,11 @@
 import { open } from "@tauri-apps/plugin-dialog";
 import { useEffect, useRef, useState } from "react";
 import { LOCATE_USER_DIR, lacksPlayset, USER_DIR_LABEL, userDirShown } from "../../lib/userDir";
-import { useGameDataStore } from "../../store/gameDataStore";
+import {
+  GAME_LANGUAGES,
+  GAME_LANGUAGE_LABELS,
+  useGameDataStore,
+} from "../../store/gameDataStore";
 import { HelpLink } from "../HelpLink";
 import "./open.css";
 
@@ -13,6 +17,8 @@ const EXPLANATION =
 
 /** First launch: the one card that decides whether game data is read, before anything is. */
 export function Setup() {
+  const language = useGameDataStore((s) => s.language);
+  const setLanguage = useGameDataStore((s) => s.setLanguage);
   const status = useGameDataStore((s) => s.status);
   const error = useGameDataStore((s) => s.error);
   const installPath = useGameDataStore((s) => s.installPath);
@@ -103,6 +109,26 @@ export function Setup() {
           )}
         </div>
         {userDirRefusal && <div className="error-box">{userDirRefusal}</div>}
+        <div className="setup-install">
+          <label className="muted setup-label" htmlFor="game-language">
+            Game language / 游戏语言
+          </label>
+          <select
+            id="game-language"
+            value={language}
+            disabled={loading}
+            onChange={(e) => {
+              const choice = GAME_LANGUAGES.find((value) => value === e.currentTarget.value);
+              if (choice) void setLanguage(choice);
+            }}
+          >
+            {GAME_LANGUAGES.map((choice) => (
+              <option key={choice} value={choice}>
+                {GAME_LANGUAGE_LABELS[choice]}
+              </option>
+            ))}
+          </select>
+        </div>
         <div className="dialog-actions">
           <span className="hint">You can change this later under Game data in the status bar.</span>
           <button type="submit" ref={go} disabled={status === "loading"}>
