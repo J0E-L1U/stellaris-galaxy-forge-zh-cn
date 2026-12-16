@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../../lib/uiText";
 import { useState } from "react";
 import type { EntityAddr } from "../../../generated/EntityAddr";
 import type { EntityKind } from "../../../generated/EntityKind";
@@ -55,6 +56,7 @@ function rowOf(
 }
 
 function ScalarCell({ row }: { row: DataRow }) {
+  const t = useUiText();
   const opener = useOpenEntity();
   if (row.node.value.kind !== "scalar") return null;
   const { text, form } = row.node.value;
@@ -63,8 +65,8 @@ function ScalarCell({ row }: { row: DataRow }) {
   const addr: EntityAddr | null = reference === null ? null : { kind: reference, id: Number(text) };
   if (reference === null || addr === null || shown.title !== undefined || !opener.opens(addr)) {
     return (
-      <span className="mono" title={shown.title}>
-        {shown.text}
+      <span className="mono" title={shown.title ? t(shown.title) : undefined}>
+        {form === "bool" && reference === null ? t(shown.text) : shown.text}
       </span>
     );
   }
@@ -113,6 +115,8 @@ export function DataTab({
   path: readonly string[];
   listOf?: EntityKind | null;
 }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const { value: view, error } = useEntityView(addr, path);
   const fields = useEntitySchema(addr.kind);
   const [query, setQuery] = useState("");
@@ -120,20 +124,20 @@ export function DataTab({
   if (error !== undefined) {
     return (
       <Empty>
-        This {kindWords(addr.kind)} could not be read: {error}
+        {zh ? `无法读取${t(kindWords(addr.kind))}：${error}` : `This ${kindWords(addr.kind)} could not be read: ${error}`}
       </Empty>
     );
   }
-  if (view === undefined) return <Empty>Reading the {kindWords(addr.kind)}…</Empty>;
+  if (view === undefined) return <Empty>{zh ? `正在读取${t(kindWords(addr.kind))}…` : `Reading the ${kindWords(addr.kind)}…`}</Empty>;
 
   const rows = view.nodes.map((node) => rowOf(node, fields, listOf));
   if (rows.length === 0) return <Empty>Nothing is written here.</Empty>;
   const needle = query.trim();
-  const shown = rows.filter((row) => rowMatches(row.label, row.text, needle));
+  const shown = rows.filter((row) => rowMatches(row.label, row.text, needle) || (zh && rowMatches(t(row.label), row.text, needle)));
   return (
     <>
       {rows.length > FILTER_MIN && (
-        <FilterField label={`Filter ${rows.length} fields`} value={query} onChange={setQuery} />
+        <FilterField label={zh ? `筛选 ${rows.length} 个字段` : `Filter ${rows.length} fields`} value={query} onChange={setQuery} />
       )}
       <Properties>
         {shown.map((row) => (
@@ -147,7 +151,7 @@ export function DataTab({
             ) : (
               <BlockCell row={row} parent={addr} />
             )}
-            {row.field === undefined && <span className="muted ins-raw">raw</span>}
+            {row.field === undefined && <span className="muted ins-raw">{t("raw")}</span>}
             {row.node.changed && <ChangedBadge />}
           </PropertyRow>
         ))}

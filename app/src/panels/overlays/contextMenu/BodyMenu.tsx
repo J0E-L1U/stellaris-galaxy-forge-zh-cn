@@ -1,3 +1,4 @@
+import { useUiLanguage } from "../../../lib/uiText";
 import { ADD_MOON_LABEL, takesMoons } from "../../../lib/addBody";
 import { lockedToName } from "../../../lib/details/orbitIntent";
 import { nextMoonRing, orbitParent } from "../../../lib/details/orbitReach";
@@ -36,6 +37,7 @@ export function BodyMenu({
   target: Extract<ContextTarget, { kind: "body" }>;
   frame: Frame;
 }) {
+  const language = useUiLanguage((s) => s.language);
   const openFromMap = useInspectorStore((s) => s.openFromMap);
   const details = useDetailsStore((s) => s.details.get(target.system));
   const planetClasses = useGameDataStore((s) => s.planetClasses);
@@ -95,7 +97,7 @@ export function BodyMenu({
           <MenuItem run={() => unlockBody(target.id)}>Unlock</MenuItem>
         ) : (
           <MenuItem run={() => lockBody(target.id)}>
-            {`Lock to ${lockedToName(orbitParent(layout, placed), nameOf)}`}
+            {`${language === "simp_chinese" ? "锁定至" : "Lock to"} ${lockedToName(orbitParent(layout, placed), nameOf)}`}
           </MenuItem>
         ))}
       {offers.addMoon && <AddBodyItems label={ADD_MOON_LABEL} moon add={addMoon} />}

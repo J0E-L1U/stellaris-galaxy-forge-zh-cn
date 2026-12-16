@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../../lib/uiText";
 import type { ReactNode } from "react";
 import type { ContentsRow } from "../../../generated/ContentsRow";
 import type { EntityAddr } from "../../../generated/EntityAddr";
@@ -21,6 +22,7 @@ function changedPaths(view: EntityViewData): Set<string> {
 }
 
 function Head({ label, addr, view }: { label: string; addr: EntityAddr; view?: EntityViewData }) {
+  const t = useUiText();
   return (
     <>
       <div className="ins-head">
@@ -28,7 +30,7 @@ function Head({ label, addr, view }: { label: string; addr: EntityAddr; view?: E
         <span className="muted mono">#{addr.id}</span>
         {view?.dirty === true && <ChangedBadge title="an edit rewrote this entity" />}
       </div>
-      <div className="ins-sub muted">{kindWords(addr.kind)}</div>
+      <div className="ins-sub muted">{t(kindWords(addr.kind))}</div>
     </>
   );
 }
@@ -56,12 +58,13 @@ function FactRow({ fact, changed }: { fact: Fact; changed: boolean }) {
 }
 
 function Overview({ view }: { view: EntityViewData }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const changed = changedPaths(view);
   if (view.overview.length === 0) {
     return (
       <Empty>
-        No curated overview for a {kindWords(view.addr.kind)} yet; its Data tab shows every field
-        the save wrote.
+        {zh ? `暂未提供${t(kindWords(view.addr.kind))}的概览；可在数据标签页查看存档中的所有字段。` : `No curated overview for a ${kindWords(view.addr.kind)} yet; its Data tab shows every field the save wrote.`}
       </Empty>
     );
   }
@@ -117,8 +120,10 @@ function ContentsRowView({ row, addr }: { row: ContentsRow; addr: EntityAddr }) 
 }
 
 function Contents({ view }: { view: EntityViewData }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   if (view.contents.length === 0) {
-    return <Empty>This {kindWords(view.addr.kind)} lists nothing of its own.</Empty>;
+    return <Empty>{zh ? `此${t(kindWords(view.addr.kind))}没有独立内容。` : `This ${kindWords(view.addr.kind)} lists nothing of its own.`}</Empty>;
   }
   return (
     <>
@@ -140,6 +145,8 @@ function EntityBody({
   system?: number;
   fields?: ReactNode;
 }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const tab = useInspectorStore((s) => s.tab);
   const { value: view, error } = useEntityView(addr, ROOT);
   if (tab === "data") {
@@ -164,10 +171,10 @@ function EntityBody({
       {fields}
       {error !== undefined ? (
         <Empty>
-          This {kindWords(addr.kind)} could not be read: {error}
+          {zh ? `无法读取${t(kindWords(addr.kind))}：${error}` : `This ${kindWords(addr.kind)} could not be read: ${error}`}
         </Empty>
       ) : view === undefined ? (
-        <Empty>Reading the {kindWords(addr.kind)}…</Empty>
+        <Empty>{zh ? `正在读取${t(kindWords(addr.kind))}…` : `Reading the ${kindWords(addr.kind)}…`}</Empty>
       ) : tab === "contents" ? (
         <Contents view={view} />
       ) : (

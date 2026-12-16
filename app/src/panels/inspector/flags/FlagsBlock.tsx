@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../../lib/uiText";
 import { Fragment, useEffect, useMemo, type ReactNode } from "react";
 import type { Flag } from "../../../generated/Flag";
 import type { FlagHolder } from "../../../generated/FlagHolder";
@@ -72,15 +73,17 @@ export function SelectWithFlag({
   short?: boolean;
   onSelect: () => void;
 }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   return (
     <button
       type="button"
       className={short ? "link" : "dp-amount"}
-      title="Select every system with this flag"
-      aria-label={`Select systems with ${name}`}
+      title={t("Select every system with this flag")}
+      aria-label={zh ? `选择具有 ${name} 标记的恒星系` : `Select systems with ${name}`}
       onClick={onSelect}
     >
-      {short ? "Select" : "Select systems with this flag"}
+      {t(short ? "Select" : "Select systems with this flag")}
     </button>
   );
 }

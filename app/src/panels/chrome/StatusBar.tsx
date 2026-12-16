@@ -87,6 +87,7 @@ function Counts() {
 }
 
 function IssueBadge() {
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const { fresh, errors } = useFreshIssues();
   const setTab = useLayoutStore((s) => s.setTab);
   if (fresh.length === 0) return null;
@@ -94,10 +95,10 @@ function IssueBadge() {
     <button
       type="button"
       className={errors > 0 ? "badge warn" : "badge"}
-      title={`Since this save was opened: ${errors} errors, ${fresh.length - errors} warnings`}
+      title={zh ? `打开存档以来：${errors} 项错误、${fresh.length - errors} 项警告` : `Since this save was opened: ${errors} errors, ${fresh.length - errors} warnings`}
       onClick={() => setTab("issues")}
     >
-      ⚠ {counted(fresh.length, "issue")}
+      ⚠ {zh ? `${fresh.length} 项问题` : counted(fresh.length, "issue")}
     </button>
   );
 }
@@ -111,6 +112,7 @@ function pauseTitle(hotFile: string | null, hotCount: number): string | undefine
 
 /** What auto-reload is not doing and why: the breaker with the way back on, or the watcher's reason. */
 function AutoReloadBadge() {
+  const t = useUiText();
   const paused = useGameDataStore((s) => s.autoReloadPaused);
   const hotFile = useGameDataStore((s) => s.hotFile);
   const hotCount = useGameDataStore((s) => s.hotCount);
@@ -120,9 +122,9 @@ function AutoReloadBadge() {
   if (paused) {
     return (
       <span className="badge warn auto-reload" title={pauseTitle(hotFile, hotCount)}>
-        ⟳ Auto-reload paused
+        ⟳ {t("Auto-reload paused")}
         <button type="button" className="link" onClick={() => void resume()}>
-          Resume
+          {t("Resume")}
         </button>
       </span>
     );
@@ -130,36 +132,38 @@ function AutoReloadBadge() {
   if (reason === null) return null;
   return (
     <span className="badge warn auto-reload" title={reason}>
-      ⟳ {watching === 0 ? "Auto-reload off" : "Auto-reload incomplete"}
+      ⟳ {t(watching === 0 ? "Auto-reload off" : "Auto-reload incomplete")}
     </span>
   );
 }
 
 /** The open file changed on disk and the user chose to keep editing: the next save asks. */
 function DiskChangeBadge() {
+  const t = useUiText();
   const shown = useFileSessionStore(diskChangeShown);
   if (shown !== "badge") return null;
   return (
-    <span className="badge warn" title="Saving asks whether to overwrite the other version.">
-      Changed on disk
+    <span className="badge warn" title={t("Saving asks whether to overwrite the other version.")}>
+      {t("Changed on disk")}
     </span>
   );
 }
 
 /** The system shown, with its bodies and belts once its details are in. */
 function SceneSelected({ system }: { system: number }) {
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const [name] = useSystemNames([system]);
   const details = useDetailsStore((s) => s.details.get(system));
   if (!details) return <span className="accent">{name}</span>;
   return (
     <span className="accent">
-      {name} · {counted(details.planets.length, "body", "bodies")} ·{" "}
-      {counted(details.belts.length, "belt")}
+      {name} · {zh ? `${details.planets.length} 个天体 · ${details.belts.length} 条小行星带` : `${counted(details.planets.length, "body", "bodies")} · ${counted(details.belts.length, "belt")}`}
     </span>
   );
 }
 
 function Selected() {
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const shown = useSceneSystem();
   const selection = useEditorStore((s) => s.selection);
   const selectedLane = useEditorStore((s) => s.selectedLane);
@@ -174,27 +178,29 @@ function Selected() {
     if (!nebula) return null;
     return (
       <span className="accent">
-        {nodeName(nebula.name)} selected · {counted(nebula.systems.length, "system")}
+        {nodeName(nebula.name)} {zh ? `已选中 · ${nebula.systems.length} 个恒星系` : `selected · ${counted(nebula.systems.length, "system")}`}
       </span>
     );
   }
   if (selectedLane) {
     return (
       <span className="accent">
-        {named[0]} — {named[1]} selected
+        {named[0]} — {named[1]} {zh ? "已选中" : "selected"}
       </span>
     );
   }
   if (selection.length === 0) return null;
   return (
     <span className="accent">
-      {selection.length === 1 ? named[0] : `${selection.length} systems`} selected
+      {selection.length === 1 ? named[0] : zh ? `${selection.length} 个恒星系` : `${selection.length} systems`} {zh ? "已选中" : "selected"}
     </span>
   );
 }
 
 /** On the galaxy map, the systems a star type taken from search left ringed, with a × that clears them. */
 function HeldRings() {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const shown = useSceneSystem();
   const count = useEditorStore((s) => s.heldRings.length);
   const label = useEditorStore((s) => s.heldLabel);
@@ -202,12 +208,12 @@ function HeldRings() {
   if (shown !== null || count === 0) return null;
   return (
     <span className="accent held-rings">
-      {label} · {count} ringed
+      {label} · {zh ? `已标记 ${count} 个` : `${count} ringed`}
       <button
         type="button"
         className="link"
-        aria-label="Clear the rings"
-        title={`Clear the rings (${shortcutLabel("clearSelection")})`}
+        aria-label={t("Clear the rings")}
+        title={`${t("Clear the rings")} (${shortcutLabel("clearSelection")})`}
         onClick={() => clear()}
       >
         ×
@@ -259,6 +265,8 @@ function bodyReadout(
  * where it can move, else the way out.
  */
 function SceneHint({ system }: { system: number }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const details = useDetailsStore((s) => s.details.get(system));
   const reading = useDetailsStore(
     (s) => !s.details.has(system) && !s.missing.has(system) && !s.failed.has(system),
@@ -272,25 +280,27 @@ function SceneHint({ system }: { system: number }) {
   const selected = useSceneStore((s) =>
     s.bodySelection !== null && s.bodySelection.system === system ? s.bodySelection.ids.length : 0,
   );
-  if (reading) return <span className="muted">Reading the system…</span>;
+  if (reading) return <span className="muted">{t("Reading the system…")}</span>;
   if (sceneHint !== null) return <span className="muted">{sceneHint}</span>;
   if (clipboard !== null) return <ClipboardHint clipboard={clipboard} />;
   if (selected > 1) {
-    return <span className="muted">{selectedHint(selected, shortcutLabel("clearSelection"))}</span>;
+    return <span className="muted">{zh ? `已选择 ${selected} 颗行星 · Ctrl 或 Shift 点击追加 · ${shortcutLabel("clearSelection")} 清除` : selectedHint(selected, shortcutLabel("clearSelection"))}</span>;
   }
   const id = details ? inspectedBody(layout, system, top?.ref ?? null) : null;
   const body = details && id !== null ? bodyReadout(details, layout, id, given, names) : null;
-  if (body === null) return <span className="muted">{LEAVE_HINT}</span>;
+  if (body === null) return <span className="muted">{zh ? `${shortcutLabel("clearSelection")} 返回银河系视图` : LEAVE_HINT}</span>;
   const movable = id !== null && editing.bodies.get(id)?.move === true;
   return <span className="muted">{movable ? `${body} · ${DRAG_HINTS.movable}` : body}</span>;
 }
 
 /** While planets are cut or copied: how to paste them, and how many there are. */
 function ClipboardHint({ clipboard: { kind, count } }: { clipboard: Clipboard }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   return (
     <>
-      <span className="muted">{PASTE_HINT}</span>
-      <span className="muted">{kind === "cut" ? cutCountLabel(count) : copyCountLabel(count)}</span>
+      <span className="muted">{t(PASTE_HINT)}</span>
+      <span className="muted">{zh ? `已${kind === "cut" ? "剪切" : "复制"} ${count} 颗行星` : kind === "cut" ? cutCountLabel(count) : copyCountLabel(count)}</span>
     </>
   );
 }
@@ -311,7 +321,7 @@ function Hint() {
   if (shown !== null && gesture === null) return <SceneHint system={shown} />;
   if (shapePending !== null && gesture === null) {
     const hint = shapePending === "arrange" ? ARRANGE_HINT : SHAPE_HINT;
-    return <span className="muted">{hint}</span>;
+    return <span className="muted">{t(hint)}</span>;
   }
   if (clipboard !== null && gesture === null) return <ClipboardHint clipboard={clipboard} />;
   if (hover !== null) {
@@ -321,12 +331,12 @@ function Hint() {
   if (selectedNebula !== null) {
     return (
       <span className="muted">
-        drag the centre to move · drag the ring to resize · {DELETE_KEY} to remove
+        {language === "simp_chinese" ? `拖动中心移动 · 拖动外环调整大小 · ${DELETE_KEY} 删除` : `drag the centre to move · drag the ring to resize · ${DELETE_KEY} to remove`}
       </span>
     );
   }
   if (selectedLane) {
-    return <span className="muted">{DELETE_KEY} to cut · right-click for more</span>;
+    return <span className="muted">{language === "simp_chinese" ? `${DELETE_KEY} 切断 · 右键查看更多` : `${DELETE_KEY} to cut · right-click for more`}</span>;
   }
   return <span className="muted">{language === "simp_chinese" ? ZH_IDLE_HINT : IDLE_HINT}</span>;
 }
@@ -383,16 +393,16 @@ export function StatusBar() {
           className="muted"
           title={lastSave.backup_path === null ? undefined : `Backup: ${lastSave.backup_path}`}
         >
-          Saved {clockTime(savedAt)}
+          {language === "simp_chinese" ? "已保存" : "Saved"} {clockTime(savedAt)}
         </span>
       )}
       {lastExport && exportedAt !== null && (
         <span className="muted" title={exportedTitle(lastExport)}>
-          Exported {clockTime(exportedAt)}
+          {language === "simp_chinese" ? "已导出" : "Exported"} {clockTime(exportedAt)}
         </span>
       )}
       <span className="muted">
-        {meta ? `${meta.date} · ${meta.version}` : DOCUMENT_KIND[kind ?? "save"]}
+        {meta ? `${meta.date} · ${meta.version}` : language === "simp_chinese" ? (kind === "scenario" ? "静态银河剧本" : "存档") : DOCUMENT_KIND[kind ?? "save"]}
       </span>
       <GameDataPanel />
     </footer>

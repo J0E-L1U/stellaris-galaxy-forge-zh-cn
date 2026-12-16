@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../../lib/uiText";
 import { newSystemRows } from "../../../lib/initializer/initializerBrowser";
 import { ALL_CLANS_PLACED, nextFreeClan } from "../../../lib/marauder";
 import { useSystemNames } from "../../../store/browserRows";
@@ -27,6 +28,8 @@ export function SpaceMenu({
   target: Extract<ContextTarget, { kind: "space" }>;
   frame: Frame;
 }) {
+  const t = useUiText();
+  const language = useUiLanguage((s) => s.language);
   const addSystemAt = useEditorStore((s) => s.addSystemAt);
   const addMarauderClanAt = useEditorStore((s) => s.addMarauderClanAt);
   const addNebulaAt = useEditorStore((s) => s.addNebulaAt);
@@ -47,7 +50,7 @@ export function SpaceMenu({
   if (!canCreate && !canNebulae && !canAdd) return null;
   const freeClan = canCreate ? nextFreeClan(systems) : null;
   return (
-    <MenuFrame {...frame} label="Empty space">
+    <MenuFrame {...frame} label={t("Empty space")}>
       {canAdd && <AddSystemItems x={target.x} y={target.y} />}
       {canCreate &&
         newSystemRows(defaultKey, lastUsed()).map((row) => (
@@ -97,7 +100,7 @@ export function SpaceMenu({
           className="menu-item context-menu-separated"
           run={() => addFeZoneAt({ x: target.x, y: target.y })}
         >
-          Add fallen empire zone{anchorName !== undefined && `, anchored to ${anchorName}`}
+          {t("Add fallen empire zone")}{anchorName !== undefined && (language === "simp_chinese" ? `，以 ${anchorName} 为中心` : `, anchored to ${anchorName}`)}
         </MenuItem>
       )}
       {canCreate && (

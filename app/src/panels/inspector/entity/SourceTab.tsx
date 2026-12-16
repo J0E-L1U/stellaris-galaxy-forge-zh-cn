@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../../lib/uiText";
 import type { EntityAddr } from "../../../generated/EntityAddr";
 import { kindWords } from "../../../lib/entities";
 import { useFileSessionStore } from "../../../store/fileSessionStore";
@@ -22,16 +23,18 @@ export function SourceTab({ addr, system }: { addr: EntityAddr; system?: number 
  * A scenario's text has the Open button for its line in the file.
  */
 function OwnText({ addr }: { addr: EntityAddr }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const { value: source, error } = useEntitySource(addr);
   const path = useFileSessionStore((s) => s.path);
   if (error !== undefined) {
     return (
       <Empty>
-        This {kindWords(addr.kind)}&apos;s text could not be read: {error}
+        {zh ? `无法读取${t(kindWords(addr.kind))}的源文本：${error}` : `This ${kindWords(addr.kind)}\'s text could not be read: ${error}`}
       </Empty>
     );
   }
-  if (source === undefined) return <Empty>Reading the {kindWords(addr.kind)}&apos;s text…</Empty>;
+  if (source === undefined) return <Empty>{zh ? `正在读取${t(kindWords(addr.kind))}的源文本…` : `Reading the ${kindWords(addr.kind)}\'s text…`}</Empty>;
   return (
     <>
       <ScriptSnippet
@@ -44,7 +47,7 @@ function OwnText({ addr }: { addr: EntityAddr }) {
       />
       {source.truncated && (
         <div className="muted ins-hint">
-          Showing the first mebibyte of this {kindWords(addr.kind)}.
+          {zh ? `仅显示此${t(kindWords(addr.kind))}的前 1 MiB 数据。` : `Showing the first mebibyte of this ${kindWords(addr.kind)}.`}
         </div>
       )}
     </>
