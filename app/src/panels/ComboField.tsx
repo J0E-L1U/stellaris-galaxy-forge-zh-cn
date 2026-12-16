@@ -1,3 +1,4 @@
+import { useUiText } from "../lib/uiText";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { listStep } from "./gridKeys";
 import { ENTER, ESCAPE } from "./keys";
@@ -43,6 +44,7 @@ export function ComboField({
   note?: (active: ComboItem | null) => ReactNode;
   onPick: (key: string) => void;
 }) {
+  const t = useUiText();
   const [query, setQuery] = useState<string | null>(null);
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -84,13 +86,13 @@ export function ComboField({
         className={
           disabled ? "edit-field edit-text combo-box disabled" : "edit-field edit-text combo-box"
         }
-        title={disabledReason ?? title}
+        title={disabledReason !== undefined ? t(disabledReason) : title === undefined ? undefined : t(title)}
       >
         <input
           ref={input}
           type="text"
           role="combobox"
-          aria-label={label}
+          aria-label={t(label)}
           aria-expanded={open}
           aria-controls={`${id}-list`}
           aria-activedescendant={
@@ -115,7 +117,7 @@ export function ComboField({
         </span>
       </span>
       {open && (
-        <ul className="combo-pop pop-surface" id={`${id}-list`} role="listbox" aria-label={label}>
+        <ul className="combo-pop pop-surface" id={`${id}-list`} role="listbox" aria-label={t(label)}>
           {shown.length === 0 && (
             <li className="combo-more muted" role="presentation">
               {empty}

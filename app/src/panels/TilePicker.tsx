@@ -1,3 +1,4 @@
+import { useUiText } from "../lib/uiText";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { EditRow } from "./EditField";
 import { columnsOf, gridPlace, gridStep } from "./gridKeys";
@@ -175,6 +176,7 @@ export function TilePicker({
   onOpenChange: (open: boolean) => void;
   onPick: (key: string) => void;
 }) {
+  const t = useUiText();
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
   const disabled = disabledReason !== undefined;
@@ -199,8 +201,8 @@ export function TilePicker({
           ref={trigger}
           aria-expanded={shown}
           aria-controls={shown ? id : undefined}
-          aria-label={`${label}: ${current.label}`}
-          title={disabledReason ?? title}
+          aria-label={`${t(label)}: ${current.label}`}
+          title={disabledReason !== undefined ? t(disabledReason) : title === undefined ? undefined : t(title)}
           disabled={disabled}
           onClick={() => onOpenChange(!open)}
           onKeyDown={onTriggerKey}

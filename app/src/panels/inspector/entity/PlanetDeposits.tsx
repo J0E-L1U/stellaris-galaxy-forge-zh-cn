@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import { useMemo, useState } from "react";
 import type { DepositTypeView } from "../../../generated/DepositTypeView";
 import type { ResourceAmountView } from "../../../generated/ResourceAmountView";
@@ -88,6 +89,7 @@ function DistrictStrip({ totals }: { totals: readonly DistrictTotal[] }) {
 
 /** The station a planet's extractable deposits are worked by, named as its fleet is. */
 function StationLink({ id }: { id: number }) {
+  const t = useUiText();
   const addr = useMemo(() => ({ kind: "fleet" as const, id }), [id]);
   const { value: view } = useEntityView(addr, ROOT);
   const opener = useOpenEntity();
@@ -95,7 +97,7 @@ function StationLink({ id }: { id: number }) {
     view?.name == null ? `station #${id}` : templateName({ name: view.name, name_key: view.label });
   return (
     <span className="l2">
-      Worked by
+      {t("Worked by")}
       <DrillLink
         requires={capabilityFor("fleet")}
         title="Open the station's fleet"
@@ -125,12 +127,13 @@ function Yields({ yields }: { yields: readonly ResourceAmountView[] }) {
 }
 
 function Clearing({ view }: { view: DepositTypeView }) {
+  const t = useUiText();
   const clearing = view.clearing;
   if (clearing === null) return null;
   const techs = clearing.techs.map((t) => t.name).join(", ");
   return (
     <span className="l3">
-      Clears for
+      {t("Clears for")}
       {clearing.cost.map((c) => (
         <span key={c.resource} className="pl-cost">
           <ResourceIcon amount={c} />
@@ -144,9 +147,10 @@ function Clearing({ view }: { view: DepositTypeView }) {
 }
 
 function Hides({ swapType }: { swapType: string | null }) {
+  const t = useUiText();
   const views = usePlanetDataStore((s) => s.depositTypes);
   if (swapType === null) return null;
-  return <span className="l3 pl-hides">Hides {views.get(swapType)?.name ?? swapType}</span>;
+  return <span className="l3 pl-hides">{t("Hides")} {views.get(swapType)?.name ?? swapType}</span>;
 }
 
 function Count({ count }: { count: number }) {
@@ -248,6 +252,7 @@ export function DepositRow({
  * replaces, and whether it stops blockers.
  */
 export function PlanetDeposits({ read, offers }: PlanetSectionProps) {
+  const t = useUiText();
   const editable = offers.deposits;
   const { deposits } = read.rows;
   const { target } = read;
@@ -339,7 +344,7 @@ export function PlanetDeposits({ read, offers }: PlanetSectionProps) {
         <>
           <div className="pl-sub-head">
             <Icon className="gi" keys={[BLOCKER_ICON]} glyph="" />
-            Blockers · {blocked}
+            {t("Blockers")} · {blocked}
           </div>
           {blockers.map(row)}
           {stated.blockers !== null && <div className="muted ins-hint">{stated.blockers}</div>}

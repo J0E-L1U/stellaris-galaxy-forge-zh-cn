@@ -64,7 +64,7 @@ export function TextField(props: TextFieldProps) {
   return (
     <span
       className={classes("edit-field", "edit-text", disabled && "disabled", props.className)}
-      title={props.disabledReason ?? props.title}
+      title={props.disabledReason !== undefined ? t(props.disabledReason) : props.title === undefined ? undefined : t(props.title)}
     >
       <input
         type={props.kind}
@@ -202,7 +202,7 @@ export function ToggleField({
   return (
     <label
       className={classes("edit-field", "edit-toggle", disabled && "disabled")}
-      title={disabledReason ?? title}
+      title={disabledReason !== undefined ? t(disabledReason) : title === undefined ? undefined : t(title)}
     >
       <input
         type="checkbox"

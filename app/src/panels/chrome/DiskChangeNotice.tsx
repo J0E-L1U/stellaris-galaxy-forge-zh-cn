@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { diskChangeLine } from "../../lib/documentKinds";
 import type { DocumentKind } from "../../generated/DocumentKind";
 import { useFileSessionStore } from "../../store/fileSessionStore";
@@ -14,6 +15,7 @@ function diskChangeText(kind: DocumentKind | null, path: string | null, dirty: b
 
 /** One row under the top bar while the open file has changed on disk and the user hasn't said what to do. */
 export function DiskChangeNotice() {
+  const t = useUiText();
   const shown = useFileSessionStore(diskChangeShown);
   const kind = useFileSessionStore((s) => s.kind);
   const path = useFileSessionStore((s) => s.path);
@@ -26,7 +28,7 @@ export function DiskChangeNotice() {
       <span>{diskChangeText(kind, path, dirty)}</span>
       <span className="spacer" />
       <button type="button" onClick={() => void answer("reload")}>
-        Reload
+        {t("Reload")}
       </button>
       <button type="button" className="link" onClick={() => void answer("keep")}>
         {dirty ? "Keep my changes" : "Not now"}

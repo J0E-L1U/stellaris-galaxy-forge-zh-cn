@@ -1,5 +1,7 @@
 # Stellaris Galaxy Forge
 
+[简体中文预览版说明](README.zh-CN.md)
+
 Galaxy Forge is a desktop editor for Stellaris galaxy maps. It runs
 outside the game, on Windows, macOS and Linux, and lets you edit both
 existing save files and galaxy scenarios.

@@ -1,4 +1,4 @@
-import { Ui } from "../../../../lib/uiText";
+import { Ui, useUiText, useUiLanguage } from "../../../../lib/uiText";
 import { Fragment, useState, type MouseEvent, type ReactNode } from "react";
 import type { CountRange } from "../../../../generated/CountRange";
 import type { PlanetSummary } from "../../../../generated/PlanetSummary";
@@ -144,6 +144,8 @@ export function PlanetRow({
   const open = useInspectorStore((s) => s.open);
   const enterable = useFileSessionStore(canEnterSystem);
   const sprite = classes.get(planet.class)?.icon_sprite;
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const rows = resourceRows({ ...details, resources: planet.deposits }, icons);
   const wide = rows.length > INLINE_RESOURCES;
   const label = rowLabel(planet, given, count, span, { names, planetClasses: classes });
@@ -174,7 +176,7 @@ export function PlanetRow({
           <BodyChips body={planet} />
           {editHint !== null && (
             <span className="ins-edit-chip">
-              <span aria-hidden="true">✎</span> Edit
+              <span aria-hidden="true">✎</span> {t("Edit")}
             </span>
           )}
         </span>
@@ -184,18 +186,18 @@ export function PlanetRow({
             parts={[
               label.class !== null && <StateValue value={label.class} />,
               planet.moon && !flat && !isUnrolledClass(planet.class) && count === null && (
-                <span>moon</span>
+                <span>{t("moon")}</span>
               ),
               size !== null && <PlanetSize size={size} />,
               planet.pops > 0 && <Pops pops={planet.pops} />,
               moons > 0 && <span>{moonsEach(moons)}</span>,
               planet.orbit !== null && count === null && (
-                <span>orbit {Math.round(planet.orbit)}</span>
+                <span>{t("orbit")} {Math.round(planet.orbit)}</span>
               ),
               !planet.colonised && habitable(planet) && (
-                <span className="ok">habitable, unclaimed</span>
+                <span className="ok">{t("habitable, unclaimed")}</span>
               ),
-              wide && <span>{rows.length} resources</span>,
+              wide && <span>{zh ? `${rows.length} 项资源` : `${rows.length} resources`}</span>,
             ]}
           />
         </span>

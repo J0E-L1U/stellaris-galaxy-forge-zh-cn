@@ -17,6 +17,11 @@ describe("editor localisation", () => {
     expect(uiText("simp_chinese", "Voidworm scaling")).toBe("虚空虫规模倍率");
     expect(uiText("simp_chinese", "Cutholoid scaling")).toBe("岩居兽规模倍率");
   });
+  it("uses the official nomadic trade network term", () => {
+    expect(uiText("simp_chinese", "Waylines")).toBe("驿道");
+    expect(uiText("simp_chinese", "wayline")).toBe("驿道");
+    expect(uiText("english", "Waylines")).toBe("Waylines");
+  });
   it("keeps English and untranslated strings unchanged", () => {
     expect(uiText("english", "Megastructures")).toBe("Megastructures");
     expect(uiText("simp_chinese", "untranslated")).toBe("untranslated");

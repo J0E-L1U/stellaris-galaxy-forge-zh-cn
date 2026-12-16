@@ -35,11 +35,13 @@ function summaryTitle(summary: GameDataSummary): string {
 
 /** What game data could not read or had to pick between, most recent load first. */
 function DiagnosticsSection({ diagnostics }: { diagnostics: DiagnosticView[] }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const shown = diagnostics.slice(0, DIAGNOSTIC_LIMIT);
   const rest = diagnostics.length - shown.length;
   return (
     <>
-      <div className="menu-section">Diagnostics · {diagnostics.length}</div>
+      <div className="menu-section">{t("Diagnostics")} · {diagnostics.length}</div>
       <div className="menu-list">
         {shown.map((d, i) => (
           <div key={`${d.kind}-${i}`} className="menu-item diag" title={d.message}>
@@ -48,7 +50,7 @@ function DiagnosticsSection({ diagnostics }: { diagnostics: DiagnosticView[] }) 
           </div>
         ))}
       </div>
-      {rest > 0 && <div className="menu-note muted">{rest} more</div>}
+      {rest > 0 && <div className="menu-note muted">{zh ? `另有 ${rest} 项` : `${rest} more`}</div>}
     </>
   );
 }
@@ -69,14 +71,15 @@ function ModRow({ mod }: { mod: ModView }) {
 
 /** The playset, in load order, filterable once it outgrows the menu. */
 function ModsSection({ mods }: { mods: ModView[] }) {
+  const t = useUiText();
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
   const filtered = needle === "" ? mods : mods.filter((m) => m.name.toLowerCase().includes(needle));
   return (
     <>
-      <div className="menu-section">Mods · {mods.length}</div>
+      <div className="menu-section">{t("Mods")} · {mods.length}</div>
       {mods.length === 0 ? (
-        <div className="menu-note muted">No mods</div>
+        <div className="menu-note muted">{t("No mods")}</div>
       ) : (
         <>
           {mods.length > MOD_SEARCH_MIN && (

@@ -1,3 +1,4 @@
+import { useUiText } from "../lib/uiText";
 import {
   useEffect,
   useId,
@@ -78,6 +79,7 @@ export function PickerTrigger({
   onClick: () => void;
   onKeyDown?: (e: KeyboardEvent) => void;
 }) {
+  const t = useUiText();
   return (
     <button
       type="button"
@@ -87,8 +89,8 @@ export function PickerTrigger({
       ref={ref}
       aria-haspopup={popup}
       aria-expanded={expanded}
-      aria-label={`${label}: ${current.fullLabel ?? current.label}`}
-      title={title}
+      aria-label={`${t(label)}: ${current.fullLabel ?? current.label}`}
+      title={title === undefined ? undefined : t(title)}
       disabled={disabled}
       onClick={onClick}
       onKeyDown={onKeyDown}
@@ -247,6 +249,7 @@ export function IconPicker({
   onActive?: (key: string | null) => void;
   onPick: (key: string) => void;
 }) {
+  const t = useUiText();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [query, setQuery] = useState("");
@@ -342,7 +345,7 @@ export function IconPicker({
       }
       id={listId}
       role="listbox"
-      aria-label={label}
+      aria-label={t(label)}
       aria-activedescendant={activeId}
       tabIndex={-1}
       ref={list}

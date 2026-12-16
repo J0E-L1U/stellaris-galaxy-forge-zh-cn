@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { useFileSessionStore } from "../../store/fileSessionStore";
 import { useGameDataStore } from "../../store/gameDataStore";
 import { phaseLabel } from "../../lib/text";
@@ -6,10 +7,11 @@ import { Setup } from "./Setup";
 import "./open.css";
 
 function StartScreen({ label, fraction }: { label: string; fraction: number | null }) {
+  const t = useUiText();
   return (
     <div className="launch">
       <div className="start-card">
-        <div className="progress-label">{label}</div>
+        <div className="progress-label">{t(label)}</div>
         {fraction !== null && (
           <div className="progress-bar">
             <div className="progress-fill" style={{ width: `${Math.round(fraction * 100)}%` }} />
@@ -22,6 +24,7 @@ function StartScreen({ label, fraction }: { label: string; fraction: number | nu
 
 /** The line the welcome screen carries whenever game data is not loaded. */
 function GameDataLine() {
+  const t = useUiText();
   const status = useGameDataStore((s) => s.status);
   const autoLoad = useGameDataStore((s) => s.autoLoad);
   const progress = useGameDataStore((s) => s.progress);
@@ -30,7 +33,7 @@ function GameDataLine() {
   const load = useGameDataStore((s) => s.load);
 
   if (status === "loading") {
-    return <div className="welcome-gamedata muted">Loading game data · {phaseLabel(progress)}</div>;
+    return <div className="welcome-gamedata muted">{t("Loading game data")} · {phaseLabel(progress)}</div>;
   }
 
   const atStart = (on: boolean) => {
@@ -42,10 +45,10 @@ function GameDataLine() {
     <div className="welcome-gamedata muted">
       {status === "error" ? (
         <span className="warn" title={error ?? undefined}>
-          Game data unavailable
+          {t("Game data unavailable")}
         </span>
       ) : (
-        <span>Game data is off</span>
+        <span>{t("Game data is off")}</span>
       )}
       <label>
         <input
@@ -53,10 +56,10 @@ function GameDataLine() {
           checked={autoLoad === "on"}
           onChange={(e) => atStart(e.currentTarget.checked)}
         />
-        <span>Load at start</span>
+        <span>{t("Load at start")}</span>
       </label>
       <button type="button" className="link" onClick={() => void load()}>
-        Load now
+        {t("Load now")}
       </button>
     </div>
   );
@@ -64,6 +67,7 @@ function GameDataLine() {
 
 /** What fills the map area while no save is open: setup card, start screen or welcome screen. */
 export function Launch() {
+  const t = useUiText();
   const startup = useGameDataStore((s) => s.startup);
   const startupLoad = useGameDataStore((s) => s.startupLoad);
   const gameData = useGameDataStore((s) => s.status);
@@ -76,7 +80,7 @@ export function Launch() {
   if (startupLoad && status === "empty") {
     return (
       <StartScreen
-        label={`Loading game data · ${phaseLabel(progress)}`}
+        label={`${t("Loading game data")} · ${phaseLabel(progress)}`}
         fraction={progress?.fraction ?? 0}
       />
     );

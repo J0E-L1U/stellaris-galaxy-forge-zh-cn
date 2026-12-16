@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import { ADD_PLANET_LABEL } from "../../../lib/addBody";
 import { documentCapabilities } from "../../../lib/capabilities";
 import { defaultBeltKind } from "../../../lib/details/orbitIntent";
@@ -32,6 +33,7 @@ export function SceneSpaceMenu({
   const { editing, frame: geometry } = useSystemGeometry(target.system);
   const radius = Math.round(Math.hypot(target.x, target.y));
   const belt = editing.belts && radius > 0;
+  const t = useUiText();
   const addBodyAt = useEditorStore((s) => s.addBodyAt);
   const capabilities = useFileSessionStore((s) => documentCapabilities(s));
   const offers = planetPageOffers(capabilities);
@@ -56,7 +58,7 @@ export function SceneSpaceMenu({
           }
         />
       )}
-      {belt && <MenuItem run={addBelt}>Add belt here (r {radius})</MenuItem>}
+      {belt && <MenuItem run={addBelt}>{t("Add belt here")} (r {radius})</MenuItem>}
       {offers.addMegastructure && (
         <AddMegastructureItem
           system={target.system}

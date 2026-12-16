@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import type { Bounds } from "../../../generated/Bounds";
 import type { PlanetSummary } from "../../../generated/PlanetSummary";
 import type { SystemDetails } from "../../../generated/SystemDetails";
@@ -137,6 +138,7 @@ function Steps({
 
 /** What the page only shows: where the body is, and what a save knows of who found and holds it. */
 export function PlanetAbout({ read, offers, orbitEdited }: PlanetSectionProps) {
+  const t = useUiText();
   const systemName = useGalaxyStore((s) => s.systemName);
   const { details, summary, page, parent } = read;
   const anomaly = read.rows.anomaly;
@@ -145,7 +147,7 @@ export function PlanetAbout({ read, offers, orbitEdited }: PlanetSectionProps) {
   const occupied = page !== null && page.controller !== null && page.controller !== page.owner;
   return (
     <>
-      <div className="edit-block-title ins-about">About</div>
+      <div className="edit-block-title ins-about">{t("About")}</div>
       <Properties>
         <LinkRow
           label="System"

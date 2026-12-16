@@ -1,4 +1,4 @@
-import { useUiText } from "../../lib/uiText";
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import { nodeName } from "../../lib/names";
 import { useEditorStore } from "../../store/editorStore";
 import { useSystemNames } from "../../store/browserRows";
@@ -17,6 +17,7 @@ export const TURBULENT = "Turbulent";
 /** One nebula: where it sits, how wide it is, which systems it holds, and the one way to unmake it. */
 export function NebulaView({ index }: { index: number }) {
   const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const selectNebula = useEditorStore((s) => s.selectNebula);
   const setNebulaRadius = useEditorStore((s) => s.setNebulaRadius);
   const setNebulaName = useEditorStore((s) => s.setNebulaName);
@@ -29,7 +30,7 @@ export function NebulaView({ index }: { index: number }) {
   const nebula = nebulae[index];
   const names = useSystemNames(nebula?.systems ?? NO_SYSTEMS);
 
-  if (!nebula) return <Empty>Loading nebula #{index}…</Empty>;
+  if (!nebula) return <Empty>{zh ? `正在读取星云 #${index}…` : `Loading nebula #${index}…`}</Empty>;
   return (
     <>
       <div className="ins-head">
@@ -85,7 +86,7 @@ export function NebulaView({ index }: { index: number }) {
         </PropertyRow>
       </Properties>
       <div className="ins-line muted">
-        <span>{counted(nebula.systems.length, "system")}</span>
+        <span>{zh ? `${nebula.systems.length} 个恒星系` : counted(nebula.systems.length, "system")}</span>
       </div>
       {nebula.systems.length > 0 && (
         <div className="ins-chips">

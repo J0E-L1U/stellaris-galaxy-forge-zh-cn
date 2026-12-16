@@ -219,12 +219,13 @@ export function DrillRow({
   onContextMenu?: (e: MouseEvent) => void;
   children: ReactNode;
 }) {
+  const t = useUiText();
   const capabilities = useFileSessionStore(documentCapabilities);
   if (inert || !supports(capabilities, requires)) {
     return (
       <div
         className={`${className} static`}
-        title={title}
+        title={title === undefined ? undefined : t(title)}
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
         onContextMenu={onContextMenu}
@@ -238,7 +239,7 @@ export function DrillRow({
       className={className}
       role="button"
       tabIndex={0}
-      title={title}
+      title={title === undefined ? undefined : t(title)}
       onClick={onOpen}
       onKeyDown={(e) => {
         if (e.key !== ENTER && e.key !== SPACE) return;
@@ -256,8 +257,9 @@ export function DrillRow({
 
 /** The mark an entity or a row carries once an op has rewritten it. */
 export function ChangedBadge({ title = "changed by an edit" }: { title?: string }) {
+  const t = useUiText();
   return (
-    <span className="ins-badge" title={title}>
+    <span className="ins-badge" title={title === undefined ? undefined : t(title)}>
       ●
     </span>
   );
@@ -278,13 +280,14 @@ export function DrillLink({
   onHover?: (on: boolean) => void;
   children: ReactNode;
 }) {
+  const t = useUiText();
   const capabilities = useFileSessionStore(documentCapabilities);
-  if (!supports(capabilities, requires)) return <span title={title}>{children}</span>;
+  if (!supports(capabilities, requires)) return <span title={title === undefined ? undefined : t(title)}>{children}</span>;
   return (
     <button
       type="button"
       className="link ins-drill"
-      title={title}
+      title={title === undefined ? undefined : t(title)}
       onClick={onOpen}
       onMouseEnter={onHover && (() => onHover(true))}
       onMouseLeave={onHover && (() => onHover(false))}
@@ -344,13 +347,15 @@ export function LockedRow({
 }
 
 export function FocusButton({ name, system }: { name: string; system: number }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const jumpTo = useEditorStore((s) => s.jumpTo);
   return (
     <button
       type="button"
       className="link ins-focus"
-      title="Focus the system on the map"
-      aria-label={`Focus ${name} on the map`}
+      title={t("Focus the system on the map")}
+      aria-label={zh ? `在地图上定位 ${name}` : `Focus ${name} on the map`}
       onClick={(e) => {
         e.stopPropagation();
         void jumpTo(system);

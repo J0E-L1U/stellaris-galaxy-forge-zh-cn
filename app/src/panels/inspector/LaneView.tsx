@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import { useEditorStore } from "../../store/editorStore";
 import { useSystemNames } from "../../store/browserRows";
 import { useGalaxyStore } from "../../store/galaxyStore";
@@ -6,6 +7,8 @@ import { Empty, Properties, PropertyRow } from "./parts";
 
 /** One hyperlane: its length against the distance it spans, and the two edits it allows. */
 export function LaneView({ a, b }: { a: number; b: number }) {
+  const t = useUiText();
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const select = useEditorStore((s) => s.select);
   const deleteSelection = useEditorStore((s) => s.deleteSelection);
   const applyOp = useEditorStore((s) => s.applyOp);
@@ -17,7 +20,7 @@ export function LaneView({ a, b }: { a: number; b: number }) {
   if (!systemA || !systemB) {
     return (
       <Empty>
-        Loading lane #{a}–#{b}…
+        {zh ? `正在读取航道 #${a}–#${b}…` : `Loading lane #${a}–#${b}…`}
       </Empty>
     );
   }
@@ -49,15 +52,15 @@ export function LaneView({ a, b }: { a: number; b: number }) {
           )}
         </PropertyRow>
         <PropertyRow label="Distance">{distance.toFixed(1)}</PropertyRow>
-        <PropertyRow label="Bridge">{lane?.bridge ? "yes" : "no"}</PropertyRow>
+        <PropertyRow label="Bridge">{t(lane?.bridge ? "yes" : "no")}</PropertyRow>
       </Properties>
       <div className="ins-actions">
         <button type="button" onClick={() => void deleteSelection()}>
-          ✂ Cut
+          {t("✂ Cut")}
         </button>
         {mismatch && (
           <button type="button" onClick={() => void applyOp({ type: "NormaliseLaneLength", a, b })}>
-            Reset length
+            {t("Reset length")}
           </button>
         )}
       </div>

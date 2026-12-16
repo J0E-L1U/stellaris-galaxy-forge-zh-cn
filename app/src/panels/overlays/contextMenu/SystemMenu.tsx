@@ -117,10 +117,10 @@ export function SystemMenu({
                     disabled={preventable === 0}
                     run={() => preventLanesToSelected(target.id)}
                   >
-                    Prevent lanes to selected ({preventable})
+                    {t("Prevent lanes to selected")} ({preventable})
                   </MenuItem>
                   <MenuItem disabled={allowable === 0} run={() => allowLanesToSelected(target.id)}>
-                    Allow lanes to selected ({allowable})
+                    {t("Allow lanes to selected")} ({allowable})
                   </MenuItem>
                 </>
               )}
@@ -165,10 +165,10 @@ export function SystemMenu({
       {canCreate && role !== null && (
         <MenuItem
           className="hinted"
-          title={REMOVE_CLAN_HINT}
+          title={t(REMOVE_CLAN_HINT)}
           run={() => removeMarauderClan(clanOf(role))}
         >
-          Remove marauder clan {clanOf(role)}
+          {t("Remove marauder clan")} {clanOf(role)}
           <span className="muted">{REMOVE_CLAN_HINT}</span>
         </MenuItem>
       )}

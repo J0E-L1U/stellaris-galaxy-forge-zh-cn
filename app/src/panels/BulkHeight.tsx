@@ -1,3 +1,4 @@
+import { useUiText } from "../lib/uiText";
 import { useMemo, useState } from "react";
 import { useEditorStore, type HeightChange } from "../store/editorStore";
 import { heightTint, isFlat, relativeHeight } from "../lib/height";
@@ -39,6 +40,7 @@ function heightLabel(h: number): string {
 
 /** The selected systems' shown heights as dots on one axis, coloured as the map tints them. */
 function HeightStrip({ heights }: { heights: readonly number[] }) {
+  const t = useUiText();
   const { lo, hi, x } = stripScale(heights);
   const zero = x(0);
   return (
@@ -46,7 +48,7 @@ function HeightStrip({ heights }: { heights: readonly number[] }) {
       className="height-strip edit-wide"
       viewBox={`0 0 ${STRIP_WIDTH} ${STRIP_HEIGHT}`}
       role="img"
-      aria-label="Heights of the selected systems"
+      aria-label={t("Heights of the selected systems")}
     >
       <line
         className="height-strip-axis"
@@ -88,6 +90,7 @@ function HeightStrip({ heights }: { heights: readonly number[] }) {
  * lowers them all, or puts them back on the plane.
  */
 export function BulkHeight({ ids }: { ids: readonly number[] }) {
+  const t = useUiText();
   const systems = useGalaxyStore((s) => s.systems);
   const setSelectedHeights = useEditorStore((s) => s.setSelectedHeights);
   const flattenSelected = useEditorStore((s) => s.flattenSelected);
@@ -105,7 +108,7 @@ export function BulkHeight({ ids }: { ids: readonly number[] }) {
   return (
     <EditBlock title="Height" className="height-group">
       <HeightStrip heights={heights} />
-      <div className="segmented edit-wide" role="group" aria-label="Height change">
+      <div className="segmented edit-wide" role="group" aria-label={t("Height change")}>
         {HEIGHT_CHANGES.map(({ change: c, label }) => (
           <button key={c} type="button" aria-pressed={change === c} onClick={() => setChange(c)}>
             {label}
@@ -121,7 +124,7 @@ export function BulkHeight({ ids }: { ids: readonly number[] }) {
           onCommit={setValue}
         />
         <button type="button" onClick={() => void setSelectedHeights(change, value)}>
-          Apply
+          {t("Apply")}
         </button>
         <button
           type="button"
@@ -129,7 +132,7 @@ export function BulkHeight({ ids }: { ids: readonly number[] }) {
           title={FLATTEN_TITLE}
           onClick={() => void flattenSelected()}
         >
-          Flatten ({raised})
+          {t("Flatten")} ({raised})
         </button>
       </div>
     </EditBlock>

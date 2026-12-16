@@ -51,6 +51,7 @@ function crumbLabel(entry: Entry, { countries, pages, names }: CrumbNames): stri
 }
 
 export function Breadcrumb() {
+  const t = useUiText();
   const stack = useInspectorStore((s) => s.stack);
   const countries = useGalaxyStore((s) => s.countries);
   const pages = useEntityStore((s) => s.pages);
@@ -67,15 +68,15 @@ export function Breadcrumb() {
         <button
           type="button"
           className="ins-back"
-          aria-label="Back"
-          title={`Back (${shortcutLabel("inspectorBack")})`}
+          aria-label={t("Back")}
+          title={`${t("Back")} (${shortcutLabel("inspectorBack")})`}
           onClick={() => back()}
         >
           ‹
         </button>
       )}
       <button type="button" className="link" onClick={() => home() || void select(null)}>
-        Galaxy
+        {t("Galaxy")}
       </button>
       {stack.map((entry, i) =>
         entry.ref.kind === "galaxy" ? null : (
