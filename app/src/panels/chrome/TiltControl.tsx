@@ -53,7 +53,7 @@ export function TiltControl() {
         {t("Tilt")}
         <span className="tilt-track" style={TRACK_MARKS}>
           <span className="tilt-band" aria-hidden="true" />
-          <span className="tilt-game" title="Stellaris's default camera angle">
+          <span className="tilt-game" title={t("Stellaris's default camera angle")}>
             {t("Stellaris")}
           </span>
           <input

@@ -361,9 +361,9 @@ function SearchPanel() {
         ref={input}
         type="search"
         className="palette-field"
-        placeholder={wide ? placeholder : ""}
+        placeholder={wide ? t(placeholder) : ""}
         aria-label={t("Search")}
-        title={wide ? "Tab filters by kind" : "Search (F)"}
+        title={t(wide ? "Tab filters by kind" : "Search (F)")}
         value={query}
         autoComplete="off"
         role="combobox"
