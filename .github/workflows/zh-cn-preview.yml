@@ -1,0 +1,57 @@
+name: Chinese localisation preview (Windows)
+
+on:
+  push:
+    branches: [zh-cn-stage1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zh-cn-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Install frontend dependencies
+        working-directory: app
+        run: npm ci
+      - name: Frontend tests
+        working-directory: app
+        run: npm test
+      - name: Build isolated unsigned portable preview
+        working-directory: app
+        shell: pwsh
+        run: |
+          $config = @{
+            productName = 'Stellaris Galaxy Forge Chinese Preview'
+            identifier = 'io.github.j0el1u.galaxyforge.zhcn'
+            app = @{ windows = @(@{ title = 'Stellaris Galaxy Forge Chinese Preview'; width = 1400; height = 900; decorations = $false }) }
+            plugins = @{ updater = @{ endpoints = @('https://github.com/J0E-L1U/stellaris-galaxy-forge-zh-cn/releases/latest/download/latest.json') } }
+          } | ConvertTo-Json -Depth 10
+          $config | Set-Content -Encoding utf8NoBOM src-tauri/tauri.preview.conf.json
+          npm run tauri build -- --no-bundle --config src-tauri/tauri.preview.conf.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Collect executable
+        shell: pwsh
+        run: |
+          $exe = @('target/release/Stellaris Galaxy Forge Chinese Preview.exe', 'target/release/sgf-app.exe', 'target/release/Stellaris Galaxy Forge.exe') | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $exe) { throw 'No preview executable found' }
+          New-Item -ItemType Directory -Path preview -Force | Out-Null
+          Copy-Item $exe 'preview/Galaxy-Forge-ZH-CN-Preview.exe'
+          (Get-FileHash 'preview/Galaxy-Forge-ZH-CN-Preview.exe' -Algorithm SHA256).Hash | Set-Content 'preview/SHA256.txt'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Galaxy-Forge-ZH-CN-Preview-Windows
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14
