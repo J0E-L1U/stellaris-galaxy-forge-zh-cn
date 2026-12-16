@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import { useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
 import type { DiagnosticView } from "../../generated/DiagnosticView";
@@ -117,6 +118,8 @@ function watchingNote(watching: number): string {
 
 /** The status pill at the status bar's right end and its menu: install, user folder, reload, unload and the start preference. */
 export function GameDataPanel() {
+  const t = useUiText();
+  const uiLanguage = useUiLanguage((s) => s.language);
   const status = useGameDataStore((s) => s.status);
   const summary = useGameDataStore((s) => s.summary);
   const error = useGameDataStore((s) => s.error);
@@ -153,20 +156,20 @@ export function GameDataPanel() {
 
   return (
     <div className={`game-data-pill ${status}`}>
-      <Menu label={pillLabel(status, summary, progress)} title={title} align="right" up>
+      <Menu label={uiLanguage === "simp_chinese" && status === "ready" ? `游戏数据 ${summary?.version ?? ""} · ${summary?.mods.length ?? 0} 个 MOD` : t(pillLabel(status, summary, progress))} title={title} align="right" up>
         {(dismiss) => (
           <>
             <div className="menu-section">
-              Install <HelpLink place="gameData" topic="Game data" dismiss={dismiss} />
+              {t("Install")} <HelpLink place="gameData" topic="Game data" dismiss={dismiss} />
             </div>
-            <div className="menu-note">{install ?? "none found yet"}</div>
+            <div className="menu-note">{install ?? t("none found yet")}</div>
             {status === "error" && error && <div className="menu-note warn">{error}</div>}
             <div className="menu-section">{USER_DIR_LABEL}</div>
             <div className="menu-note">
-              {shownDir?.path ?? (summary ? "none found" : "none found yet")}
+              {shownDir?.path ?? (summary ? t("none found") : t("none found yet"))}
               {shownDir?.note && <span className="muted"> · {shownDir.note}</span>}
             </div>
-            {lacksPlayset(summary) && <div className="menu-note warn">No mods found</div>}
+            {lacksPlayset(summary) && <div className="menu-note warn">{t("No mods found")}</div>}
             {userDirRefusal && <div className="menu-note warn">{userDirRefusal}</div>}
             <div className="menu-rule" />
             {diagnostics.length > 0 && (
@@ -192,7 +195,7 @@ export function GameDataPanel() {
               </EyeRow>
             ))}
             {summary?.language_fell_back && (
-              <div className="menu-note warn">Localisation unavailable; using English.</div>
+              <div className="menu-note warn">{t("Localisation unavailable; using English.")}</div>
             )}
             <div className="menu-note muted">Game names and text only / 仅游戏名称及文本</div>
             <div className="menu-rule" />
@@ -200,14 +203,14 @@ export function GameDataPanel() {
               pressed={autoLoad === "on"}
               onClick={() => setAutoLoad(autoLoad === "on" ? "off" : "on")}
             >
-              <span>Load at start</span>
+              <span>{t("Load at start")}</span>
             </EyeRow>
             <div className="menu-rule" />
             {status === "ready" && (
               <div className="menu-note muted">
                 {autoReloadPaused ? (
                   <>
-                    Auto-reload paused
+                    {t("Auto-reload paused")}
                     <button
                       type="button"
                       className="link"
@@ -216,7 +219,7 @@ export function GameDataPanel() {
                         void resumeAutoReload();
                       }}
                     >
-                      Resume
+                      {t("Resume")}
                     </button>
                   </>
                 ) : (

@@ -1,9 +1,11 @@
+import { useUiText } from "../../../lib/uiText";
 import type { GalaxySettings } from "../../../generated/GalaxySettings";
 import { Properties, PropertyRow, Section } from "../parts";
 import { settingRows } from "./saveSetup";
 
 /** The settings a save was started with that the game keeps reading, read-only. */
 export function SaveSetupSection({ settings }: { settings: GalaxySettings }) {
+  const t = useUiText();
   const rows = settingRows(settings);
   if (rows.length === 0) return null;
   return (
@@ -11,7 +13,7 @@ export function SaveSetupSection({ settings }: { settings: GalaxySettings }) {
       <Properties>
         {rows.map(([label, value]) => (
           <PropertyRow key={label} label={label}>
-            {value}
+            {label === "Crisis" && value.startsWith("All ·") ? `${t("All")}${value.slice(3)}` : value}
           </PropertyRow>
         ))}
       </Properties>

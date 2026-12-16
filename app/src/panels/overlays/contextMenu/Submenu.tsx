@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { placeBeside, SubmenuAim, type Placed } from "../../../lib/menuAim";
 import { useMapChromeStore } from "../../../store/mapChromeStore";
@@ -32,6 +33,7 @@ export function Submenu({
   className?: string;
   children: ReactNode;
 }) {
+  const t = useUiText();
   const [open, setOpen] = useState(false);
   const [aim] = useState(() => new SubmenuAim(setOpen));
   const focusFirst = useRef(false);
@@ -102,7 +104,7 @@ export function Submenu({
         aria-expanded={open}
         className={classes}
         disabled={disabled}
-        title={title}
+        title={title ? t(title) : undefined}
         onPointerEnter={(e) => enterMenuRow({ el: e.currentTarget, card: null })}
         onFocus={(e) => enterMenuRow({ el: e.currentTarget, card: null })}
         onPointerLeave={(e) => leaveMenuRow(e.currentTarget)}
@@ -127,19 +129,19 @@ export function Submenu({
         }}
       >
         <span className="context-submenu-label">
-          {label}
+          {t(label)}
           <span className="context-submenu-caret" aria-hidden="true">
             ▸
           </span>
         </span>
-        {hint && <span className="muted">{hint}</span>}
+        {hint && <span className="muted">{t(hint)}</span>}
       </button>
       {open && (
         <div
           ref={list}
           className="context-menu context-submenu-list pop-surface"
           role="menu"
-          aria-label={label}
+          aria-label={t(label)}
           style={place ? { position: "fixed", left: place.left, top: place.top } : undefined}
         >
           <MenuSide value={place?.side ?? side}>{children}</MenuSide>

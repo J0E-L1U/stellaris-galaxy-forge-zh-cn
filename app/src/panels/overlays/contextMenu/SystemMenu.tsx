@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../../lib/uiText";
 import { documentCapabilities } from "../../../lib/capabilities";
 import { DELETE_SYSTEM } from "../../../lib/details/systemRemoval";
 import { linkToZoneLabel } from "../../../lib/feLinks";
@@ -37,6 +38,8 @@ export function SystemMenu({
   target: Extract<ContextTarget, { kind: "system" }>;
   frame: Frame;
 }) {
+  const t = useUiText();
+  const language = useUiLanguage((s) => s.language);
   const closeContextMenu = useMapChromeStore((s) => s.closeContextMenu);
   const applySymmetric = useEditorStore((s) => s.applySymmetric);
   const connectSelectedTo = useEditorStore((s) => s.connectSelectedTo);
@@ -98,15 +101,15 @@ export function SystemMenu({
           {selection.length > 0 && !inSelection && (
             <>
               <MenuItem disabled={connectable === 0} run={() => connectSelectedTo(target.id)}>
-                Connect selected to {name} ({connectable})
+                {language === "simp_chinese" ? `连接选中星系与 ${name}（${connectable}）` : `Connect selected to ${name} (${connectable})`}
               </MenuItem>
               {selected !== undefined && (
                 <MenuItem run={() => swapSystems(target.id, selected.id)}>
-                  Swap with {selectedName}
+                  {language === "simp_chinese" ? `与 ${selectedName} 交换位置` : `Swap with ${selectedName}`}
                 </MenuItem>
               )}
               <MenuItem disabled={cuttable === 0} run={() => cutLanesToSelected(target.id)}>
-                Cut hyperlanes to selected ({cuttable})
+                {language === "simp_chinese" ? `切断通往选区的超空间航道（${cuttable}）` : `Cut hyperlanes to selected (${cuttable})`}
               </MenuItem>
               {canCreate && (
                 <>
@@ -131,7 +134,7 @@ export function SystemMenu({
           title={gameData ? undefined : INITIALIZERS_NEED_GAME_DATA}
           run={() => browseInitializers(initializerTargets)}
         >
-          Set initializer…
+          {t("Set initializer…")}
           {initializerTargets.length > 1 && ` (${initializerTargets.length} systems)`}
         </MenuItem>
       )}
@@ -144,7 +147,7 @@ export function SystemMenu({
             if (op !== null) void applySymmetric(op);
           }}
         >
-          {weighted ? "Remove spawn point" : "Set as spawn point"}
+          {t(weighted ? "Remove spawn point" : "Set as spawn point")}
           {weighable.length > 1 && ` (${weighable.length} systems)`}
         </MenuItem>
       )}

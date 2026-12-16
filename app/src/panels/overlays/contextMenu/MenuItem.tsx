@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import type { ReactNode } from "react";
 import { useMapChromeStore } from "../../../store/mapChromeStore";
 
@@ -26,6 +27,7 @@ export function MenuItem({
   refusal?: string | null;
   children: ReactNode;
 }) {
+  const t = useUiText();
   const closeContextMenu = useMapChromeStore((s) => s.closeContextMenu);
   const enterMenuRow = useMapChromeStore((s) => s.enterMenuRow);
   const leaveMenuRow = useMapChromeStore((s) => s.leaveMenuRow);
@@ -37,7 +39,7 @@ export function MenuItem({
       role="menuitem"
       className={classes === "" ? undefined : classes}
       disabled={disabled || Boolean(refusal)}
-      title={refusal || title}
+      title={refusal ? t(refusal) : title ? t(title) : undefined}
       onPointerEnter={(e) => enter(e.currentTarget)}
       onFocus={(e) => enter(e.currentTarget)}
       onPointerLeave={(e) => leaveMenuRow(e.currentTarget)}
@@ -47,8 +49,8 @@ export function MenuItem({
         void run();
       }}
     >
-      {children}
-      {refusal && <span className="muted">{refusal}</span>}
+      {typeof children === "string" ? t(children) : children}
+      {refusal && <span className="muted">{t(refusal)}</span>}
       {shortcut && <kbd>{shortcut}</kbd>}
     </button>
   );

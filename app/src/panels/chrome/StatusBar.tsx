@@ -1,3 +1,4 @@
+import { useUiText, useUiLanguage } from "../../lib/uiText";
 import type { ExportResult } from "../../generated/ExportResult";
 import type { SystemDetails } from "../../generated/SystemDetails";
 import { shownBodyName } from "../../lib/details/labels";
@@ -40,6 +41,10 @@ const IDLE_HINT =
   `middle-drag to pan · wheel to zoom · WASD/arrows · ${shortcutLabel("fit")} to fit · ` +
   `${shortcutLabel("fitSelection")} fits the selection · ${shortcutLabel("focusSearch")} to search`;
 
+const ZH_IDLE_HINT =
+  `中键拖动平移 · 滚轮缩放 · WASD/方向键 · ${shortcutLabel("fit")} 显示全图 · ` +
+  `${shortcutLabel("fitSelection")} 聚焦选区 · ${shortcutLabel("focusSearch")} 搜索`;
+
 const DELETE_KEY = shortcutLabel("deleteSelection");
 
 const SHAPE_HINT = "Enter places · Esc drops · drag a handle to adjust";
@@ -66,6 +71,7 @@ function exportedTitle({ save, report }: ExportResult): string | undefined {
 }
 
 function Counts() {
+  const language = useUiLanguage((s) => s.language);
   const galaxy = useGalaxyStore((s) => s.galaxy);
   const systems = useGalaxyStore((s) => s.systems);
   useGalaxyVersion();
@@ -73,7 +79,9 @@ function Counts() {
   const lanes = galaxyLaneCount(systems);
   return (
     <span>
-      {systems.size} systems · {lanes} lanes · {counted(galaxy.components, "component")}
+      {language === "simp_chinese"
+        ? `${systems.size} 个恒星系 · ${lanes} 条航道 · ${galaxy.components} 个连通区域`
+        : `${systems.size} systems · ${lanes} lanes · ${counted(galaxy.components, "component")}`}
     </span>
   );
 }
@@ -288,6 +296,8 @@ function ClipboardHint({ clipboard: { kind, count } }: { clipboard: Clipboard })
 }
 
 function Hint() {
+  const t = useUiText();
+  const language = useUiLanguage((s) => s.language);
   const shown = useSceneSystem();
   const hover = useEditorStore((s) => s.hover);
   const selectedLane = useEditorStore((s) => s.selectedLane);
@@ -296,7 +306,7 @@ function Hint() {
   const clipboard = useClipboard();
   const shapePending = useToolStore((s) => s.pendingShape?.purpose.kind ?? null);
   if (gesture === "connecting") {
-    return <span className="muted">release on a system to connect</span>;
+    return <span className="muted">{t("release on a system to connect")}</span>;
   }
   if (shown !== null && gesture === null) return <SceneHint system={shown} />;
   if (shapePending !== null && gesture === null) {
@@ -305,9 +315,9 @@ function Hint() {
   }
   if (clipboard !== null && gesture === null) return <ClipboardHint clipboard={clipboard} />;
   if (hover !== null) {
-    return <span className="muted">drag to move · drag ring to connect · Shift+click to add</span>;
+    return <span className="muted">{t("drag to move · drag ring to connect · Shift+click to add")}</span>;
   }
-  if (gesture === "lane") return <span className="muted">click to inspect</span>;
+  if (gesture === "lane") return <span className="muted">{t("click to inspect")}</span>;
   if (selectedNebula !== null) {
     return (
       <span className="muted">
@@ -318,11 +328,13 @@ function Hint() {
   if (selectedLane) {
     return <span className="muted">{DELETE_KEY} to cut · right-click for more</span>;
   }
-  return <span className="muted">{IDLE_HINT}</span>;
+  return <span className="muted">{language === "simp_chinese" ? ZH_IDLE_HINT : IDLE_HINT}</span>;
 }
 
 /** Save counts and issues on the left, the selection and its gesture hint in the centre, the file's state and the game data on the right. */
 export function StatusBar() {
+  const t = useUiText();
+  const language = useUiLanguage((s) => s.language);
   const status = useFileSessionStore((s) => s.status);
   const error = useFileSessionStore((s) => s.error);
   const notice = useFileSessionStore((s) => s.notice);
@@ -338,10 +350,10 @@ export function StatusBar() {
   if (status !== "ready") {
     return (
       <footer className="status-bar">
-        <span className="muted">{status === "loading" ? "Opening…" : "No save open"}</span>
+        <span className="muted">{t(status === "loading" ? "Opening…" : "No save open")}</span>
         <AutoReloadBadge />
         <span className="spacer" />
-        <span className="muted">{IDLE_HINT}</span>
+        <span className="muted">{language === "simp_chinese" ? ZH_IDLE_HINT : IDLE_HINT}</span>
         <span className="spacer" />
         <GameDataPanel />
       </footer>

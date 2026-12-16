@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import { Fragment, useState } from "react";
 import type { HeaderField } from "../../../generated/HeaderField";
 import { DOCUMENT_KINDS } from "../../../lib/documentKinds";
@@ -174,6 +175,7 @@ function HeaderSection({ header }: { header: readonly HeaderField[] }) {
 
 /** Nothing selected: the save itself, and what to do next. */
 export function GalaxyView() {
+  const t = useUiText();
   const meta = useFileSessionStore((s) => s.meta);
   const title = useFileSessionStore((s) => s.title);
   const kind = useFileSessionStore((s) => s.kind);
@@ -205,10 +207,10 @@ export function GalaxyView() {
   const random = scripted ? randomBypassLine(placed) : null;
   const seatsLine = paint ? seatSummaryLine(seatSummary(systems.values())) : null;
   const components = galaxyIslandCount(systems);
-  if (galaxy === null) return <Empty>Open a save to look at its galaxy.</Empty>;
+  if (galaxy === null) return <Empty>{t("Open a save to look at its galaxy.")}</Empty>;
   const head = (
     <div className="ins-head">
-      <span className="name">{title ?? "Galaxy"}</span>
+      <span className="name">{title ?? t("Galaxy")}</span>
     </div>
   );
   if (setup) {
@@ -246,10 +248,10 @@ export function GalaxyView() {
                 <button
                   type="button"
                   className="link"
-                  title="Link every separate cluster with the shortest hyperlanes that cross none"
+                  title={t("Link every separate cluster with the shortest hyperlanes that cross none")}
                   onClick={() => void joinIslands()}
                 >
-                  Join
+                  {t("Join")}
                 </button>
               </>
             )}
@@ -285,26 +287,25 @@ export function GalaxyView() {
       {galaxy.settings !== null && <SaveSetupSection settings={galaxy.settings} />}
       <Section id="galaxy.file" title="File">
         <Properties>
-          <PropertyRow label="Name">{path === null ? "not saved yet" : fileName(path)}</PropertyRow>
+          <PropertyRow label="Name">{path === null ? t("not saved yet") : fileName(path)}</PropertyRow>
           <PropertyRow label="Path" mono>
             {path ?? "—"}
           </PropertyRow>
         </Properties>
         {cloud && (
           <div className="ins-warn">
-            This save sits in Steam Cloud; Steam may overwrite it with its cloud copy.
+            {t("This save sits in Steam Cloud; Steam may overwrite it with its cloud copy.")}
           </div>
         )}
       </Section>
       <Section id="galaxy.next" title="Next">
         <div className="ins-actions">
           <button type="button" onClick={() => requestFit()}>
-            Fit the galaxy (Home)
+            {t("Fit the galaxy (Home)")}
           </button>
         </div>
         <div className="muted ins-hint">
-          Click a system to inspect it, drag a system to move it, or drag from a system&apos;s ring
-          to lay a hyperlane.
+          {t("Click a system to inspect it, drag a system to move it, or drag from a system's ring to lay a hyperlane.")}
         </div>
       </Section>
     </>
