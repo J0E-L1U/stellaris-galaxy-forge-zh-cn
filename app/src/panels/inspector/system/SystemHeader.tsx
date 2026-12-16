@@ -1,3 +1,4 @@
+import { useUiText } from "../../../lib/uiText";
 import type { SystemDetail } from "../../../generated/SystemDetail";
 import type { SystemNode } from "../../../generated/SystemNode";
 import { addedChipTitle } from "../../../lib/addSystem";
@@ -123,6 +124,7 @@ function OwnerName({ id, label }: { id: number; label: string | null }) {
 }
 
 export function Header({ detail }: { detail: SystemDetail }) {
+  const t = useUiText();
   const { system } = detail;
   const select = useEditorStore((s) => s.select);
   const { owners, table } = useOwnership();
@@ -175,7 +177,7 @@ export function Header({ detail }: { detail: SystemDetail }) {
             {" · "}
           </>
         )}
-        nebula: {detail.nebula ? nodeName(detail.nebula.name) : "none"}
+        {t("nebula:")} {detail.nebula ? nodeName(detail.nebula.name) : t("none")}
       </div>
       {!rolled && starLabel !== "" && (
         <StarMismatchNote system={system} planets={details?.planets} label={starLabel} />
@@ -184,15 +186,15 @@ export function Header({ detail }: { detail: SystemDetail }) {
         <div className="ins-line">
           <Swatch owner={ownerId} />
           <OwnerName id={ownerId} label={owner} />
-          {capital && <Chip>capital</Chip>}
+          {capital && <Chip>{t("capital")}</Chip>}
           {scenarioOwner?.tier === "day_one" && (
             <Chip title={DAY_ONE_OWNER_TITLE}>
-              day 1{scenarioOwner.claimed_by !== null && ` · ${scenarioOwner.claimed_by}`}
+              {t("day 1")}{scenarioOwner.claimed_by !== null && ` · ${scenarioOwner.claimed_by}`}
             </Chip>
           )}
           {scenarioOwner?.assumed && (
             <Chip warn title={ASSUMED_CLAIM_TITLE}>
-              assumed
+              {t("assumed")}
             </Chip>
           )}
           <SourceChip
@@ -209,7 +211,7 @@ export function Header({ detail }: { detail: SystemDetail }) {
         <div className="ins-chips">
           {system.added && (
             <Chip added title={addedChipTitle(deletesHeld)}>
-              + added this session
+              {t("+ added this session")}
             </Chip>
           )}
           {kinds.map((k) => (

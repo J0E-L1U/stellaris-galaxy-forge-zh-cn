@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import { useState, type FormEvent } from "react";
 import type { EditorChoices } from "../../generated/EditorChoices";
 import type { EditorPick } from "../../generated/EditorPick";
@@ -48,7 +49,7 @@ export function EditorChooser() {
       {choices === null ? (
         <>
           <h1>{CHOOSER_TITLE}</h1>
-          <p className="muted">Looking for editors…</p>
+          <p className="muted"><Ui text={"Looking for editors…"} /></p>
         </>
       ) : (
         <ChooserBody
@@ -140,11 +141,11 @@ export function ChooserBody({
           <span className="editor-chooser-program">
             <span className={program === null ? "muted" : undefined}>{program ?? NO_PROGRAM}</span>
             <button type="button" onClick={onBrowse}>
-              Browse…
+              <Ui text={"Browse…"} />
             </button>
           </span>
           <label>
-            <span>Arguments</span>
+            <span><Ui text={"Arguments"} /></span>
             <input
               type="text"
               value={args}
@@ -168,7 +169,7 @@ export function ChooserBody({
           {target === null ? "Save" : "Open"}
         </button>
         <button type="button" onClick={onCancel}>
-          Cancel
+          <Ui text={"Cancel"} />
         </button>
       </div>
     </form>

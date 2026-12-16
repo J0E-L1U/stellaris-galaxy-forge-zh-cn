@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import { useState, type FormEvent } from "react";
 import { counted } from "../../lib/text";
 import { useEditorStore, type EditorState } from "../../store/editorStore";
@@ -35,7 +36,7 @@ function FeZoneFitForm({ prompt }: { prompt: NonNullable<EditorState["feZoneFitP
         actions={
           <>
             <button type="button" onClick={cancel}>
-              Cancel
+              <Ui text={"Cancel"} />
             </button>
             <button type="submit" className="primary" disabled={roomless}>
               {roomless ? "No room for a zone" : `Fit ${counted(count, "zone")}`}
@@ -49,9 +50,9 @@ function FeZoneFitForm({ prompt }: { prompt: NonNullable<EditorState["feZoneFitP
           automatic ones.
         </div>
         <div className="field">
-          <span>Fallen empire zones</span>
+          <span><Ui text={"Fallen empire zones"} /></span>
           <div className="fe-zone-fit-slider">
-            <span className="muted">none</span>
+            <span className="muted"><Ui text={"none"} /></span>
             <input
               type="range"
               min={0}
@@ -63,7 +64,7 @@ function FeZoneFitForm({ prompt }: { prompt: NonNullable<EditorState["feZoneFitP
               onChange={(e) => setCount(Number(e.currentTarget.value))}
               aria-label="Zones to fit"
             />
-            <span className="muted">all</span>
+            <span className="muted"><Ui text={"all"} /></span>
           </div>
           <output className="fe-zone-fit-count">
             {count} of {candidates}

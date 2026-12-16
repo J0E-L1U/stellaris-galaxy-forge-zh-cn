@@ -1,3 +1,4 @@
+import { Ui, useUiText } from "../../lib/uiText";
 import { useFileSessionStore } from "../../store/fileSessionStore";
 import { Dialog } from "../Dialog";
 import { HelpLink } from "../HelpLink";
@@ -5,6 +6,7 @@ import "./overlays.css";
 
 /** A save whose file something else wrote since it was opened, and the three ways on from it. */
 export function ChangedOnDiskDialog() {
+  const t = useUiText();
   const shown = useFileSessionStore((s) => s.changedOnDiskPrompt !== null);
   const answer = useFileSessionStore((s) => s.answerChangedOnDisk);
   if (!shown) return null;
@@ -12,7 +14,7 @@ export function ChangedOnDiskDialog() {
   return (
     <Dialog
       className="notice-dialog"
-      label="The file changed on disk"
+      label={t("The file changed on disk")}
       onClose={() => answer("cancel")}
       onDismiss={() => answer("cancel")}
     >
@@ -25,13 +27,13 @@ export function ChangedOnDiskDialog() {
       </p>
       <div className="notice-actions">
         <button type="button" autoFocus onClick={() => answer("save_as")}>
-          Save As…
+          <Ui text="Save As…" />
         </button>
         <button type="button" onClick={() => answer("overwrite")}>
-          Overwrite
+          <Ui text="Overwrite" />
         </button>
         <button type="button" onClick={() => answer("cancel")}>
-          Cancel
+          <Ui text="Cancel" />
         </button>
       </div>
     </Dialog>

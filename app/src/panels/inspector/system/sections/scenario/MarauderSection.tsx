@@ -1,3 +1,4 @@
+import { Ui } from "../../../../../lib/uiText";
 import type { SystemNode } from "../../../../../generated/SystemNode";
 import {
   BASE_SITES,
@@ -103,7 +104,7 @@ function Home({ system, clan }: { system: SystemNode; clan: number }) {
       </div>
       <div className="ins-actions">
         <button type="button" onClick={() => void removeMarauderClan(clan)}>
-          Remove clan
+          <Ui text={"Remove clan"} />
         </button>
       </div>
     </Section>

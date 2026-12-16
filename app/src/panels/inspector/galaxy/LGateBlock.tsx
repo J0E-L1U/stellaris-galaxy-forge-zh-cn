@@ -1,3 +1,4 @@
+import { Ui } from "../../../lib/uiText";
 import type { LGate } from "../../../generated/LGate";
 import type { LGateOutcome } from "../../../generated/LGateOutcome";
 import {
@@ -39,12 +40,12 @@ export function LGateBlock({ lgate }: { lgate: LGate }) {
               onPick={(key) => applyOp({ type: "SetLGateOutcome", outcome: key as LGateOutcome })}
             />
             <button type="button" className="link" onClick={() => hide()}>
-              Hide
+              <Ui text={"Hide"} />
             </button>
           </span>
         ) : (
           <button type="button" className="link" onClick={() => reveal()}>
-            Reveal
+            <Ui text={"Reveal"} />
           </button>
         )}
       </EditRow>

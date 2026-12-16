@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import { useSystemNames } from "../../store/browserRows";
 import { backToGalaxy, rollAgain } from "../../store/commands";
 import { useCanRollAgain } from "../../store/sceneStore";
@@ -17,7 +18,7 @@ export function SceneCrumb({ system }: { system: number }) {
   return (
     <nav className="tool-options scene-crumb pop-surface" aria-label="Scene">
       <button type="button" className="link" onClick={backToGalaxy}>
-        Galaxy
+        <Ui text="Galaxy" />
       </button>
       <span className="sep" aria-hidden="true">
         ›
@@ -29,7 +30,7 @@ export function SceneCrumb({ system }: { system: number }) {
             ·
           </span>
           <button type="button" className="link" title={ROLL_AGAIN_TITLE} onClick={rollAgain}>
-            Roll again
+            <Ui text="Roll again" />
           </button>
         </>
       )}

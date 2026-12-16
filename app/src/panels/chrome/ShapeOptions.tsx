@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import { useId, type ComponentType, type ReactNode } from "react";
 import { clampTo } from "../../lib/geometry/geometry";
 import { copies, type Symmetry } from "../../lib/geometry/symmetry";
@@ -323,7 +324,7 @@ function CountOrDensity({ settings, rules }: { settings: ShapeSettings; rules: P
     <label className="tool-option" title={hint}>
       {label}
       <span className="shape-density">
-        <span className="muted">sparse</span>
+        <span className="muted"><Ui text={"sparse"} /></span>
         <input
           type="range"
           min={0}
@@ -332,7 +333,7 @@ function CountOrDensity({ settings, rules }: { settings: ShapeSettings; rules: P
           onChange={(e) => setFill({ ...fill, spacing: spacingOfSlider(Number(e.target.value)) })}
           aria-label={label}
         />
-        <span className="muted">dense</span>
+        <span className="muted"><Ui text={"dense"} /></span>
       </span>
     </label>
   );
@@ -825,7 +826,7 @@ export function ShapeOptions() {
             <span className="muted">{arranging ? "Esc moves nothing" : "Esc drops it"}</span>
           </PlaceButton>
         ) : (
-          <span className="tool-hint muted">Drag on the map to draw a shape</span>
+          <span className="tool-hint muted"><Ui text={"Drag on the map to draw a shape"} /></span>
         )}
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import { useState, type FormEvent } from "react";
 import {
   NEVER_WARN,
@@ -55,10 +56,10 @@ function Question({ prompt }: { prompt: ScenarioPrompt }) {
               </label>
             )}
             <button type="button" onClick={cancel}>
-              Cancel
+              <Ui text={"Cancel"} />
             </button>
             <button type="submit" className="primary">
-              Continue
+              <Ui text={"Continue"} />
             </button>
           </>
         }

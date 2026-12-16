@@ -1,3 +1,4 @@
+import { Ui } from "../../../lib/uiText";
 import { useEffect, useMemo, type ComponentType, type ReactNode } from "react";
 import type { Bounds } from "../../../generated/Bounds";
 import type { DocumentKind } from "../../../generated/DocumentKind";
@@ -84,7 +85,7 @@ function ShowInSystemView({ system, body }: { system: number; body: number }) {
   if (!enterable || shown) return null;
   return (
     <button type="button" className="link ins-head-action" onClick={() => goToBody(system, body)}>
-      Show in system view
+      <Ui text={"Show in system view"} />
     </button>
   );
 }

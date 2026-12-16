@@ -1,3 +1,4 @@
+import { Ui, useUiLanguage } from "../../../lib/uiText";
 import { useMemo, useState } from "react";
 import { documentCapabilities } from "../../../lib/capabilities";
 import { editsFlags, systemHeld } from "../../../lib/gameFlags";
@@ -31,6 +32,7 @@ const CHIPS_SHOWN = 60;
  * set for all of them, the list of them and their removal.
  */
 export function SelectionView() {
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const selection = useEditorStore((s) => s.selection);
   const select = useEditorStore((s) => s.select);
   const systems = useGalaxyStore((s) => s.systems);
@@ -44,23 +46,23 @@ export function SelectionView() {
   return (
     <>
       <div className="ins-head">
-        <span className="name">{selection.length} systems selected</span>
+        <span className="name">{zh ? `已选中 ${selection.length} 个恒星系` : `${selection.length} systems selected`}</span>
         <button
           className="link ins-close"
           onClick={() => void select(null)}
           title={`Clear (${shortcutLabel("clearSelection")})`}
         >
-          Clear ×
+          <Ui text="Clear ×" />
         </button>
       </div>
       <div className="ins-line muted">
         <span>
-          {between} · {isolated} isolated
+          {between} · {zh ? `${isolated} 个已隔离` : `${isolated} isolated`}
         </span>
       </div>
       {selection.some((id) => !systems.has(id)) && (
         <div className="ins-line">
-          <Chip warn>some selected systems are no longer in the galaxy</Chip>
+          <Chip warn><Ui text="some selected systems are no longer in the galaxy" /></Chip>
         </div>
       )}
       <LanesSection />
@@ -162,6 +164,7 @@ function DeleteSelection() {
 
 /** The selected systems as chips that each drop their system; a long selection is filtered, not listed whole. */
 function SelectedChips() {
+  const zh = useUiLanguage((s) => s.language) === "simp_chinese";
   const selection = useEditorStore((s) => s.selection);
   const toggleSelect = useEditorStore((s) => s.toggleSelect);
   const setSelection = useEditorStore((s) => s.setSelection);
@@ -224,7 +227,7 @@ function SelectedChips() {
             setQuery("");
           }}
         >
-          Deselect {matches.length} matching
+          {zh ? `取消选中 ${matches.length} 个匹配项` : `Deselect ${matches.length} matching`}
         </button>
       )}
     </Section>

@@ -1,3 +1,4 @@
+import { Ui } from "../../../lib/uiText";
 import { useState } from "react";
 import { parseDays } from "../../../lib/details/modifierPicker";
 import { useModifierPickerStore } from "../../../store/modifierPickerStore";
@@ -18,7 +19,7 @@ export function ModifierDuration() {
           checked={days === null}
           onChange={() => setDays(null)}
         />
-        Permanent
+        <Ui text={"Permanent"} />
       </label>
       <label>
         <input
@@ -27,7 +28,7 @@ export function ModifierDuration() {
           checked={days !== null}
           onChange={() => setDays(parseDays(text) ?? DEFAULT_DAYS)}
         />
-        For
+        <Ui text={"For"} />
       </label>
       <input
         type="number"
@@ -43,7 +44,7 @@ export function ModifierDuration() {
           if (days === null) setDays(parseDays(text) ?? DEFAULT_DAYS);
         }}
       />
-      days
+      <Ui text={"days"} />
     </div>
   );
 }

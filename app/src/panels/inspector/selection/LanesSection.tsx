@@ -1,3 +1,4 @@
+import { Ui } from "../../../lib/uiText";
 import { useState } from "react";
 import {
   addLanesLabel,
@@ -115,9 +116,9 @@ function AddLanesBlock() {
           <>
             <EditRow label="Density">
               <span className="lane-density">
-                <span className="muted">sparse</span>
+                <span className="muted"><Ui text={"sparse"} /></span>
                 <LaneDensitySlider label="Lane density" />
-                <span className="muted">dense</span>
+                <span className="muted"><Ui text={"dense"} /></span>
               </span>
             </EditRow>
             <ToggleField

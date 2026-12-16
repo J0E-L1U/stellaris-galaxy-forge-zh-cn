@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import { useEffect, useState, type MouseEvent, type RefObject } from "react";
 import {
   recentTitle,
@@ -90,7 +91,7 @@ function RecentRowLine({ row, onForget }: { row: RecentRow; onForget: () => void
       </span>
       <span className="open-side">
         {row.missing ? (
-          <span className="warn">not found</span>
+          <span className="warn"><Ui text={"not found"} /></span>
         ) : (
           formatWhen(row.doc.openedAt / 1000)
         )}
@@ -107,7 +108,7 @@ function RecentRowLine({ row, onForget }: { row: RecentRow; onForget: () => void
             onForget();
           }}
         >
-          forget
+          <Ui text={"forget"} />
         </button>
       )}
     </>
@@ -174,7 +175,7 @@ function LatestCard({ row, onOpen }: { row: LatestRow; onOpen?: (path: string) =
         }}
         onClick={() => onOpen?.(row.path)}
       >
-        Open
+        <Ui text={"Open"} />
       </button>
     </>
   );
@@ -186,7 +187,7 @@ function SaveRowLine({ row }: { row: SaveRow }) {
       <span className="open-main">
         <span className="open-title">
           <span className="open-date">{row.title}</span>
-          {row.autosave && <span className="flag">autosave</span>}
+          {row.autosave && <span className="flag"><Ui text={"autosave"} /></span>}
           <CloudFlag cloud={row.file.cloud} />
           <IronmanFlag ironman={row.file.meta?.ironman ?? false} />
         </span>
@@ -207,7 +208,7 @@ function ScenarioRowLine({ row }: { row: ScenarioRow }) {
           <PaintTag path={listing.path} listings={[listing]} />
           {!listing.enabled && listing.source === "mod" && (
             <span className="flag" title="The playset does not carry this mod">
-              not in playset
+              <Ui text={"not in playset"} />
             </span>
           )}
         </span>
@@ -311,7 +312,7 @@ export function SectionRows({
               onMouseDown={(e) => e.preventDefault()}
               onClick={onClear}
             >
-              Clear
+              <Ui text={"Clear"} />
             </button>
           )}
         </div>

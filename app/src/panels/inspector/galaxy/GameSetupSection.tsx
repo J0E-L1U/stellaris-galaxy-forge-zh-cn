@@ -1,3 +1,4 @@
+import { Ui } from "../../../lib/uiText";
 import { Fragment, useEffect } from "react";
 import type { HeaderField } from "../../../generated/HeaderField";
 import type { AppIssue } from "../../../lib/issues";
@@ -83,7 +84,7 @@ function EmpireCounts({ issue }: { issue: AppIssue }) {
           title="Set the counts from the seats and fallen empire zones on the map."
           onClick={() => void updateEmpireCounts()}
         >
-          Update counts
+          <Ui text={"Update counts"} />
         </button>
       </div>
     </>
@@ -100,7 +101,7 @@ function FeZoneFit() {
         title="Place the mod's automatic zones, as many as you choose, spread across the map."
         onClick={() => void promptFeZoneFit()}
       >
-        Fit fallen empire zones…
+        <Ui text={"Fit fallen empire zones…"} />
       </button>
     </div>
   );
@@ -129,9 +130,9 @@ export function GameSetupSection({
     <Section id="galaxy.setup" title="Game setup">
       <div className="ins-setup">
         <span />
-        <span className="ins-setup-head">Min</span>
-        <span className="ins-setup-head">Max</span>
-        <span className="ins-setup-head">Default</span>
+        <span className="ins-setup-head"><Ui text={"Min"} /></span>
+        <span className="ins-setup-head"><Ui text={"Max"} /></span>
+        <span className="ins-setup-head"><Ui text={"Default"} /></span>
         {views.map((view) => (
           <Fragment key={view.row.label}>
             <SetupRow view={view} />

@@ -1,3 +1,4 @@
+import { Ui } from "../../../../lib/uiText";
 import type { ReactNode } from "react";
 import type { SystemDetail } from "../../../../generated/SystemDetail";
 import type { ScenarioBypass } from "../../../../generated/ScenarioBypass";
@@ -109,7 +110,7 @@ function PreventedRow({ system, other }: { system: number; other: number }) {
         title={`Allow a lane between #${system} and #${other}`}
         onClick={() => applyOp({ type: "AllowLane", a: system, b: other })}
       >
-        Allow
+        <Ui text={"Allow"} />
       </button>
     </LaneRow>
   );

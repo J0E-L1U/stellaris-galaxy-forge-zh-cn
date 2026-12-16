@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import type { UpdateProgress } from "../../generated/UpdateProgress";
 import type { UpdateView } from "../../generated/UpdateView";
 import { notesSince, type NoteSpan } from "../../lib/releaseNotes";
@@ -104,7 +105,7 @@ function DownloadState({ progress }: { progress: UpdateProgress | null }) {
       )}
       <div className="muted">{downloadLabel(progress)}</div>
       <div className="muted">
-        The app closes while the installer runs, and opens again after it.
+        <Ui text={"The app closes while the installer runs, and opens again after it."} />
       </div>
     </div>
   );
@@ -125,14 +126,14 @@ export function UpdateBody({
   if (status === "failed") {
     return (
       <>
-        <h1>Update failed</h1>
+        <h1><Ui text={"Update failed"} /></h1>
         <p className="warn">{error ?? "The update could not be checked for."}</p>
         <div className="notice-actions">
           <button type="button" onClick={onReleases}>
-            Open releases page
+            <Ui text={"Open releases page"} />
           </button>
           <button type="button" onClick={onClose}>
-            Close
+            <Ui text={"Close"} />
           </button>
         </div>
       </>
@@ -146,7 +147,7 @@ export function UpdateBody({
         {status === "current" && <p>Stellaris Galaxy Forge {version} is up to date.</p>}
         <div className="notice-actions">
           <button type="button" onClick={onClose}>
-            Close
+            <Ui text={"Close"} />
           </button>
         </div>
       </>
@@ -164,30 +165,30 @@ export function UpdateBody({
       </p>
       {update.notes !== "" && <ReleaseNotes notes={update.notes} running={version} />}
       {update.install === "manual" && (
-        <p>This copy is replaced by hand: download the new version from the releases page.</p>
+        <p><Ui text={"This copy is replaced by hand: download the new version from the releases page."} /></p>
       )}
       {installing && <DownloadState progress={progress} />}
       {error !== null && <p className="warn">{error}</p>}
       <div className="notice-actions">
         {installs && (
           <button type="button" className="primary" disabled={installing} onClick={onInstall}>
-            Install and restart
+            <Ui text={"Install and restart"} />
           </button>
         )}
         {installs ? (
           <button type="button" onClick={onReleases}>
-            Open releases page
+            <Ui text={"Open releases page"} />
           </button>
         ) : (
           <button type="button" className="primary" onClick={onReleases}>
-            Open releases page
+            <Ui text={"Open releases page"} />
           </button>
         )}
         <button type="button" onClick={onSkip}>
-          Skip this version
+          <Ui text={"Skip this version"} />
         </button>
         <button type="button" onClick={onClose}>
-          Later
+          <Ui text={"Later"} />
         </button>
       </div>
     </>

@@ -1,3 +1,4 @@
+import { Ui } from "../../../../../lib/uiText";
 import type { FeZone } from "../../../../../generated/FeZone";
 import type { SystemNode } from "../../../../../generated/SystemNode";
 import { linkedTo, takesCustomLinks, USE_NEAREST_SHORT_LABEL } from "../../../../../lib/feLinks";
@@ -74,7 +75,7 @@ function NoZone({ system }: { system: SystemNode }) {
   const refusal = addFeZoneRefusal(system, systems);
   return (
     <>
-      <div className="ins-line">None</div>
+      <div className="ins-line"><Ui text={"None"} /></div>
       <div className="ins-actions">
         <button
           type="button"
@@ -82,7 +83,7 @@ function NoZone({ system }: { system: SystemNode }) {
           title={refusal ?? undefined}
           onClick={() => void addFeZone(system.id)}
         >
-          Add zone
+          <Ui text={"Add zone"} />
         </button>
       </div>
     </>
@@ -112,7 +113,7 @@ function Zone({ system, zone }: { system: SystemNode; zone: FeZone }) {
       <div className="ins-fe-zone">
         <label>
           <Hinted label="Type" hint={KIND_HINT} focusable={false}>
-            Type
+            <Ui text={"Type"} />
           </Hinted>
           <Select
             label="Fallen empire type"
@@ -125,7 +126,7 @@ function Zone({ system, zone }: { system: SystemNode; zone: FeZone }) {
       <div className="ins-fe-zone">
         <label>
           <Hinted label="Direction" hint={placementHint(anchor)} focusable={false}>
-            Direction
+            <Ui text={"Direction"} />
           </Hinted>
           <Select
             label="Zone direction"
@@ -136,7 +137,7 @@ function Zone({ system, zone }: { system: SystemNode; zone: FeZone }) {
         </label>
         <label>
           <Hinted label="Distance" hint={placementHint(anchor)} focusable={false}>
-            Distance
+            <Ui text={"Distance"} />
           </Hinted>
           <select
             aria-label="Zone distance"
@@ -167,7 +168,7 @@ function Zone({ system, zone }: { system: SystemNode; zone: FeZone }) {
       <Connections system={system} />
       <div className="ins-actions">
         <button type="button" onClick={() => void setFeZone(system.id, null)}>
-          Remove zone
+          <Ui text={"Remove zone"} />
         </button>
       </div>
     </>
@@ -189,7 +190,7 @@ function Connections({ system }: { system: SystemNode }) {
   if (!custom) {
     return (
       <>
-        <div className="ins-sub">Connections</div>
+        <div className="ins-sub"><Ui text={"Connections"} /></div>
         <div className="ins-line">
           <Hinted label="Connections" hint={LINK_HINT}>
             {NEAREST_NOTE}
@@ -200,7 +201,7 @@ function Connections({ system }: { system: SystemNode }) {
   }
   return (
     <>
-      <div className="ins-sub">Connections</div>
+      <div className="ins-sub"><Ui text={"Connections"} /></div>
       {linked.length === 0 && <div className="ins-line">{NONE_LINKED}</div>}
       {linked.map((l, i) => (
         <div className="ins-line" key={l.id}>

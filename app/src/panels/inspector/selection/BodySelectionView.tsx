@@ -1,3 +1,4 @@
+import { Ui } from "../../../lib/uiText";
 import type { ReactNode } from "react";
 import type { PlanetSummary } from "../../../generated/PlanetSummary";
 import { bodyClassName } from "../../../lib/details/labels";
@@ -179,7 +180,7 @@ function SelectedBodies({ selection }: { selection: BodySelection }) {
         <div className="ins-bulk">
           {isCut ? (
             <button type="button" onClick={() => cancelCut()}>
-              Cancel move
+              <Ui text={"Cancel move"} />
             </button>
           ) : (
             <button

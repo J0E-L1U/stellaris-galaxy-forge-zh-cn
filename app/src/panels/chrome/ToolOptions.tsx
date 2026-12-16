@@ -1,3 +1,4 @@
+import { Ui } from "../../lib/uiText";
 import type { ComponentType, CSSProperties } from "react";
 import {
   HEIGHT_MODES,
@@ -92,7 +93,7 @@ function PaintOptions() {
       <SizeOption />
       <label className="tool-option" title={hint}>
         {label}
-        <span className="muted">sparse</span>
+        <span className="muted"><Ui text="sparse" /></span>
         <span className="density-track" style={{ "--reach": `${reach * 100}%` } as CSSProperties}>
           <input
             type="range"
@@ -104,7 +105,7 @@ function PaintOptions() {
           />
           {reach < 1 && <span className="density-blocked" title={why} aria-hidden="true" />}
         </span>
-        <span className="muted">dense</span>
+        <span className="muted"><Ui text="dense" /></span>
         <DraftNumber
           min={SPACING_RANGE.min}
           max={SPACING_RANGE.max}
@@ -116,7 +117,7 @@ function PaintOptions() {
         />
         {limited && (
           <span className="density-limit" title={why}>
-            limited by brush size
+            <Ui text="limited by brush size" />
           </span>
         )}
       </label>
