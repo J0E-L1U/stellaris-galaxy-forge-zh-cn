@@ -229,7 +229,7 @@ function MapColorFields({ country }: { country: CountryNode }) {
           <EditRow label="Fill">
             <FlagColourText swatch={swatch(fill)} source="flag secondary" />
           </EditRow>
-          <EditNote><Ui text="The map uses the flag\'s primary and secondary colours." /></EditNote>
+          <EditNote><Ui text="The map uses the flag's primary and secondary colours." /></EditNote>
         </>
       )}
       {reason === undefined ? (
