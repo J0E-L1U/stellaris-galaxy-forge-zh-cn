@@ -25,6 +25,26 @@ jobs:
       - name: Install frontend dependencies
         working-directory: app
         run: npm ci
+      - name: Audit untranslated UI text
+        working-directory: app
+        shell: pwsh
+        run: |
+          node scripts/audit-ui-text.mjs > ../ui-audit.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $report = Get-Content ../ui-audit.json -Raw | ConvertFrom-Json
+          Write-Output "Dictionary entries: $($report.dictionaryEntries); review candidates: $($report.candidates)"
+          $report.findings | Group-Object category | ForEach-Object { Write-Output "$($_.Name): $($_.Count)" }
+          $report.findings | ForEach-Object { Write-Output "$($_.file):$($_.line) [$($_.category); $($_.dictionary)] $($_.text)" }
+          "### Chinese UI audit" >> $env:GITHUB_STEP_SUMMARY
+          "Dictionary entries: $($report.dictionaryEntries)" >> $env:GITHUB_STEP_SUMMARY
+          "Review candidates: $($report.candidates) (not a translation coverage percentage)" >> $env:GITHUB_STEP_SUMMARY
+      - name: Upload localisation audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: Galaxy-Forge-ZH-CN-UI-Audit
+          path: ui-audit.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Frontend tests
         working-directory: app
         run: npm test
