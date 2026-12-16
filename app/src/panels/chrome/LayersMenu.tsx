@@ -3,6 +3,7 @@ import type { DocumentKind } from "../../generated/DocumentKind";
 import type { SpecialKind } from "../../generated/SpecialKind";
 import { KIND_ORDER, kindOrder, kindTitle } from "../../lib/special";
 import { barShows, layerKey } from "../../lib/visual/barMode";
+import { useUiText } from "../../lib/uiText";
 import { LAYER_GROUPS, LAYER_LABELS, type LayerId } from "../../lib/visual/layerIds";
 import { initializerCounts, type InitializerCount } from "../../lib/initializer/initializerLabels";
 import {
@@ -53,6 +54,7 @@ function useKindsPressed(): Pressed {
 }
 
 function LayerRow({ id, source, dead }: { id: LayerId; source?: Source; dead?: string }) {
+  const t = useUiText();
   const { on, toggle } = useLayerSwitch(id);
   const key = layerKey(id, useBarMode());
   return (
@@ -64,7 +66,7 @@ function LayerRow({ id, source, dead }: { id: LayerId; source?: Source; dead?: s
       onClick={toggle}
     >
       <LayerIcon id={id} />
-      <span>{LAYER_LABELS[id]}</span>
+      <span>{t(LAYER_LABELS[id])}</span>
       {key > 0 && <kbd>{key}</kbd>}
     </EyeRow>
   );
@@ -72,6 +74,7 @@ function LayerRow({ id, source, dead }: { id: LayerId; source?: Source; dead?: s
 
 /** The points-of-interest row turns every kind on, or every kind off once they all are. */
 function AllKindsRow({ source, dead }: { source?: Source; dead?: string }) {
+  const t = useUiText();
   const toggleAllKinds = useMapChromeStore((s) => s.toggleAllKinds);
   const pressed = useKindsPressed();
   const key = layerKey("special", useBarMode());
@@ -84,7 +87,7 @@ function AllKindsRow({ source, dead }: { source?: Source; dead?: string }) {
       onClick={toggleAllKinds}
     >
       <LayerIcon id="special" />
-      <span>{LAYER_LABELS.special}</span>
+      <span>{t(LAYER_LABELS.special)}</span>
       {key > 0 && <kbd>{key}</kbd>}
     </EyeRow>
   );
@@ -251,10 +254,11 @@ function EmpirePrecursorLines({ onOpen }: { onOpen?: () => void }) {
 
 /** The switch for the rings round each member system, under the Precursors layer it draws with. */
 function PrecursorRingsRow() {
+  const t = useUiText();
   const { on, toggle } = useLayerSwitch("precursorRings");
   return (
     <EyeRow className="menu-item sub" pressed={on} onClick={toggle}>
-      <span className="muted">{LAYER_LABELS.precursorRings}</span>
+      <span className="muted">{t(LAYER_LABELS.precursorRings)}</span>
     </EyeRow>
   );
 }
@@ -340,6 +344,7 @@ function menuGroups(registered: ReadonlySet<LayerId>, kind: DocumentKind | null)
 
 /** Every layer the map can draw, grouped, scrolling within the window, the reset at its foot. */
 export function LayersMenuBody({ close }: { close?: () => void } = {}) {
+  const t = useUiText();
   const resetLayers = useMapChromeStore((s) => s.resetLayers);
   const keysOn = useMapChromeStore((s) => s.layers.initializers);
   const precursorsOn = useMapChromeStore((s) => s.layers.precursors);
@@ -368,7 +373,7 @@ export function LayersMenuBody({ close }: { close?: () => void } = {}) {
           return (
             <div key={group.label}>
               <div className={sourced("menu-section", source ?? null)}>
-                {group.label}
+                {t(group.label)}
                 {group.group?.master && barShows(mode, "masters") && (
                   <MasterPill group={group.group} dead={off} />
                 )}
@@ -402,7 +407,7 @@ export function LayersMenuBody({ close }: { close?: () => void } = {}) {
       )}
       <div className="menu-rule" />
       <button type="button" role="menuitem" className="menu-item" onClick={resetLayers}>
-        Reset to defaults
+        {t("Reset to defaults")}
       </button>
     </>
   );

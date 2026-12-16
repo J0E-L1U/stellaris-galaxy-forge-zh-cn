@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useUiText } from "../../lib/uiText";
 import { documentCapabilities } from "../../lib/capabilities";
 import { shortcutLabel } from "../../lib/keys";
 import { useEmpireCount, usePointCount } from "../../store/browserRows";
@@ -89,6 +90,7 @@ function useTwoRows(list: RefObject<HTMLDivElement | null>, content: string): bo
 }
 
 function TabStrip({ tab }: { tab: DockTab }) {
+  const t = useUiText();
   const setTab = useLayoutStore((s) => s.setTab);
   const toggleDock = useLayoutStore((s) => s.toggleDock);
   const { fresh, errors } = useFreshIssues();
@@ -107,14 +109,14 @@ function TabStrip({ tab }: { tab: DockTab }) {
   };
   const tabs = dockTabsFor(capabilities);
   const list = useRef<HTMLDivElement>(null);
-  const twoRows = useTwoRows(list, tabs.map((id) => `${id}:${counts[id]}`).join());
+  const twoRows = useTwoRows(list, tabs.map((id) => `${t(DOCK_TAB_REGISTRY[id].short)}:${counts[id]}`).join());
   return (
     <div className="dock-tabs">
       <div
         ref={list}
         className={twoRows ? "dock-tablist two-rows" : "dock-tablist"}
         role="tablist"
-        aria-label="Dock"
+        aria-label={t("Dock")}
         style={{ "--dock-cols": Math.ceil(tabs.length / 2) } as CSSProperties}
       >
         {tabs.map((id) => {
@@ -128,10 +130,10 @@ function TabStrip({ tab }: { tab: DockTab }) {
               aria-controls={PANEL_ID}
               aria-selected={tab === id}
               className={tab === id ? "dock-tab on" : "dock-tab"}
-              title={DOCK_TAB_REGISTRY[id].label}
+              title={t(DOCK_TAB_REGISTRY[id].label)}
               onClick={() => setTab(id)}
             >
-              <span className="label">{DOCK_TAB_REGISTRY[id].short}</span>
+              <span className="label">{t(DOCK_TAB_REGISTRY[id].short)}</span>
               {count !== null && count > 0 && (
                 <span className={id === "issues" && errors > 0 ? "count warn" : "count"}>
                   {count}
@@ -144,8 +146,8 @@ function TabStrip({ tab }: { tab: DockTab }) {
       <button
         type="button"
         className="dock-collapse icon"
-        title={`Collapse the dock (${DOCK_KEY})`}
-        aria-label="Collapse the dock"
+        title={`${t("Collapse the dock")} (${DOCK_KEY})`}
+        aria-label={t("Collapse the dock")}
         onClick={toggleDock}
       >
         ⇥

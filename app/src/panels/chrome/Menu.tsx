@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useUiText } from "../../lib/uiText";
 import { ESCAPE } from "../keys";
 import { menuItems, menuKeyDown } from "../menuKeys";
 import { useOutsidePress } from "../useOutsidePress";
@@ -27,6 +28,7 @@ export function Menu({
   up?: boolean;
   children: (close: () => void) => ReactNode;
 }) {
+  const t = useUiText();
   const [open, setOpen] = useState(false);
   const caret = up ? "▴" : "▾";
   const ref = useRef<HTMLDivElement>(null);
@@ -60,18 +62,18 @@ export function Menu({
         className={compact ? "menu-label compact" : "menu-label"}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={compact ? label : undefined}
+        aria-label={compact ? t(label) : undefined}
         disabled={disabled}
-        title={title ?? (compact ? label : undefined)}
+        title={title ? t(title) : compact ? t(label) : undefined}
         onClick={() => setOpen(!open)}
       >
-        {compact ? caret : `${label} ${caret}`}
+        {compact ? caret : `${t(label)} ${caret}`}
       </button>
       {open && (
         <div
           className={`menu-pop pop-surface ${align}${up ? " up" : ""}`}
           role="menu"
-          aria-label={label}
+          aria-label={t(label)}
           ref={pop}
           onKeyDown={onKeyDown}
         >
@@ -98,19 +100,20 @@ export function MenuItem({
   dismiss?: () => void;
   onClick: () => unknown;
 }) {
+  const t = useUiText();
   return (
     <button
       type="button"
       role="menuitem"
       className="menu-item"
       disabled={disabled}
-      title={title}
+      title={title ? t(title) : undefined}
       onClick={() => {
         dismiss?.();
         void onClick();
       }}
     >
-      <span>{label}</span>
+      <span>{t(label)}</span>
       {shortcut && <kbd>{shortcut}</kbd>}
     </button>
   );

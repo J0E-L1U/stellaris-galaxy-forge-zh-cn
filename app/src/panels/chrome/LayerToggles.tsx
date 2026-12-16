@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import type { ReactNode } from "react";
 import type { SpecialKind } from "../../generated/SpecialKind";
 import { kindTitle } from "../../lib/special";
@@ -67,16 +68,17 @@ function LayerToggle({
   split?: boolean;
   dead?: string;
 }) {
+  const t = useUiText();
   const { on, toggle } = useLayerSwitch(id);
   const kind = useKind();
   return (
     <button
       type="button"
       className={split ? sourced("icon", sourceOf(id, kind)) : "icon"}
-      aria-label={LAYER_LABELS[id]}
+      aria-label={t(LAYER_LABELS[id])}
       aria-pressed={on}
       disabled={dead !== undefined}
-      title={dead ?? withKey(LAYER_LABELS[id], layerKey(id, mode))}
+      title={dead ?? withKey(t(LAYER_LABELS[id]), layerKey(id, mode))}
       onClick={toggle}
     >
       <LayerIcon id={id} />

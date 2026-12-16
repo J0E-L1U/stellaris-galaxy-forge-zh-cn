@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { useEffect, useMemo } from "react";
 import { documentCapabilities, supports } from "../../lib/capabilities";
 import { shortcutLabel } from "../../lib/keys";
@@ -106,11 +107,12 @@ function useHasContents(ref: EntityRef): boolean {
 }
 
 function TabStrip({ tabs }: { tabs: InspectorTab[] }) {
+  const t = useUiText();
   const tab = useInspectorStore((s) => s.tab);
   const setTab = useInspectorStore((s) => s.setTab);
   if (tabs.length < 2) return null;
   return (
-    <div className="ins-tabs" role="tablist" aria-label="Inspector">
+    <div className="ins-tabs" role="tablist" aria-label={t("Inspector")}>
       {tabs.map((id) => (
         <button
           key={id}
@@ -120,7 +122,7 @@ function TabStrip({ tabs }: { tabs: InspectorTab[] }) {
           className={tab === id ? "ins-tab on" : "ins-tab"}
           onClick={() => setTab(id)}
         >
-          {INSPECTOR_TAB_LABELS[id]}
+          {t(INSPECTOR_TAB_LABELS[id])}
         </button>
       ))}
     </div>

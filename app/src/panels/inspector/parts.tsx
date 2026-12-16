@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import type { MouseEvent, ReactNode } from "react";
 import type { CapabilityFlag } from "../../lib/capabilities";
 import { documentCapabilities, supports } from "../../lib/capabilities";
@@ -27,10 +28,11 @@ export function Swatch({ owner }: { owner: number | null }) {
 
 /** A section's or a group's title, with its card on hover where it has a `hint`. */
 function HeadTitle({ title, hint }: { title: string; hint?: ReactNode }) {
-  if (hint === undefined) return <>{title}</>;
+  const t = useUiText();
+  if (hint === undefined) return <>{t(title)}</>;
   return (
-    <Hinted label={title} hint={hint} focusable={false}>
-      {title}
+    <Hinted label={t(title)} hint={hint} focusable={false}>
+      {t(title)}
     </Hinted>
   );
 }
@@ -165,10 +167,11 @@ export function PropertyRow({
   children: ReactNode;
   mono?: boolean;
 }) {
+  const t = useUiText();
   return (
     <>
-      <span className="k" title={title}>
-        {label}
+      <span className="k" title={title ? t(title) : undefined}>
+        {t(label)}
       </span>
       <span className={mono ? "mono" : undefined}>{children}</span>
     </>

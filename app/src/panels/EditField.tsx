@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useUiText } from "../lib/uiText";
 import { typedNumber } from "../lib/text";
 import { IconPicker, PickerTrigger, type IconPickerItem } from "./IconPicker";
 import { useDraft } from "./useDraft";
@@ -45,6 +46,7 @@ function fieldText(props: TextFieldProps): string {
  * one; Escape abandons the edit.
  */
 export function TextField(props: TextFieldProps) {
+  const t = useUiText();
   const shown = fieldText(props);
   const disabled = props.disabledReason !== undefined;
   const { draft, startDraft, inputProps } = useDraft({
@@ -68,7 +70,7 @@ export function TextField(props: TextFieldProps) {
         type={props.kind}
         id={props.id}
         step={props.kind === "number" ? (props.step ?? 1) : undefined}
-        aria-label={props.label}
+        aria-label={t(props.label)}
         placeholder={props.placeholder}
         disabled={disabled}
         value={draft ?? props.display ?? shown}
@@ -195,6 +197,7 @@ export function ToggleField({
   title?: string;
   onChange: (checked: boolean) => void;
 }) {
+  const t = useUiText();
   const disabled = disabledReason !== undefined;
   return (
     <label
@@ -211,7 +214,7 @@ export function ToggleField({
         onChange={(e) => onChange(e.currentTarget.checked)}
       />
       {lead}
-      {label}
+      {t(label)}
     </label>
   );
 }
@@ -226,9 +229,10 @@ export function EditBlock({
   className?: string;
   children: ReactNode;
 }) {
+  const t = useUiText();
   return (
-    <div className={classes("edit-block", className)} role="group" aria-label={title}>
-      <div className="edit-block-title">{title}</div>
+    <div className={classes("edit-block", className)} role="group" aria-label={t(title)}>
+      <div className="edit-block-title">{t(title)}</div>
       <div className="edit-grid">{children}</div>
     </div>
   );
@@ -236,9 +240,10 @@ export function EditBlock({
 
 /** One row of an edit block: what the field is, then the field. */
 export function EditRow({ label, children }: { label: string; children: ReactNode }) {
+  const t = useUiText();
   return (
     <>
-      <span className="edit-label">{label}</span>
+      <span className="edit-label">{t(label)}</span>
       <span className="edit-cell">{children}</span>
     </>
   );
@@ -263,12 +268,13 @@ export function EditNote({
 
 /** The foot of a page with editable fields: how to tell them from the information around them. */
 export function EditKey() {
+  const t = useUiText();
   return (
     <div className="edit-key">
       <span className="edit-field edit-key-sample" aria-hidden="true">
         Aa
       </span>
-      editable · plain text is information
+      {t("editable · plain text is information")}
     </div>
   );
 }

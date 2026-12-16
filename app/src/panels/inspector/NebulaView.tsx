@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { nodeName } from "../../lib/names";
 import { useEditorStore } from "../../store/editorStore";
 import { useSystemNames } from "../../store/browserRows";
@@ -15,6 +16,7 @@ export const TURBULENT = "Turbulent";
 
 /** One nebula: where it sits, how wide it is, which systems it holds, and the one way to unmake it. */
 export function NebulaView({ index }: { index: number }) {
+  const t = useUiText();
   const selectNebula = useEditorStore((s) => s.selectNebula);
   const setNebulaRadius = useEditorStore((s) => s.setNebulaRadius);
   const setNebulaName = useEditorStore((s) => s.setNebulaName);
@@ -73,7 +75,7 @@ export function NebulaView({ index }: { index: number }) {
           />
         )}
       </EditBlock>
-      <div className="edit-block-title ins-about">About</div>
+      <div className="edit-block-title ins-about">{t("About")}</div>
       <Properties>
         <PropertyRow label="x" mono>
           {nebula.x.toFixed(2)}
@@ -103,7 +105,7 @@ export function NebulaView({ index }: { index: number }) {
       )}
       <div className="ins-actions">
         <button type="button" onClick={() => void removeNebula(index)}>
-          Delete nebula
+          {t("Delete nebula")}
         </button>
       </div>
     </>

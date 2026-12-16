@@ -1,3 +1,4 @@
+import { UI_LANGUAGES, useUiLanguage, useUiText } from "../../lib/uiText";
 import { editorSettingNote } from "../../lib/editorCopy";
 import { WARN_NOT_FOR_PAINT } from "../../lib/paintCopy";
 import { usePaintModStore } from "../../store/paintModStore";
@@ -18,6 +19,9 @@ export function HelpMenu() {
 
 /** Every Help command, for the open menu: `dismiss` closes it once a command is taken. */
 export function HelpMenuItems({ dismiss }: { dismiss: () => void }) {
+  const t = useUiText();
+  const language = useUiLanguage((s) => s.language);
+  const setLanguage = useUiLanguage((s) => s.setLanguage);
   const status = useUpdateStore((s) => s.status);
   const version = useUpdateStore((s) => s.version);
   const checkAtStart = useUpdateStore((s) => s.checkAtStart);
@@ -34,7 +38,7 @@ export function HelpMenuItems({ dismiss }: { dismiss: () => void }) {
   return (
     <>
       <div className="menu-section">Stellaris Galaxy Forge</div>
-      <div className="menu-note">{version ?? "version unknown"}</div>
+      <div className="menu-note">{version ?? t("version unknown")}</div>
       <MenuItem label="User guide" dismiss={dismiss} onClick={openGuide} />
       <MenuItem
         label="Check for updates…"
@@ -43,16 +47,16 @@ export function HelpMenuItems({ dismiss }: { dismiss: () => void }) {
         onClick={() => check(true)}
       />
       <EyeRow pressed={checkAtStart} onClick={() => setCheckAtStart(!checkAtStart)}>
-        <span>Check for updates at start</span>
+        <span>{t("Check for updates at start")}</span>
       </EyeRow>
       <MenuItem label="Releases page" dismiss={dismiss} onClick={openReleases} />
       <div className="menu-rule" />
       <div className="menu-section">Paint a Galaxy</div>
       <EyeRow pressed={warnNotForPaint} onClick={() => setWarnNotForPaint(!warnNotForPaint)}>
-        <span>{WARN_NOT_FOR_PAINT}</span>
+        <span>{t(WARN_NOT_FOR_PAINT)}</span>
       </EyeRow>
       <div className="menu-rule" />
-      <div className="menu-section">Script files</div>
+      <div className="menu-section">{t("Script files")}</div>
       <div className="menu-note">{editorSettingNote(editor)}</div>
       <MenuItem label="Change editor…" dismiss={dismiss} onClick={changeEditor} />
       <MenuItem
@@ -61,6 +65,13 @@ export function HelpMenuItems({ dismiss }: { dismiss: () => void }) {
         dismiss={dismiss}
         onClick={forgetEditor}
       />
+      <div className="menu-rule" />
+      <div className="menu-section">Interface language / 界面语言</div>
+      {UI_LANGUAGES.map((choice) => (
+        <EyeRow key={choice} pressed={choice === language} onClick={() => setLanguage(choice)}>
+          <span>{choice === "english" ? "English" : "简体中文"}</span>
+        </EyeRow>
+      ))}
     </>
   );
 }

@@ -14,6 +14,7 @@ export const PREF_KEYS = {
   userDir: "sgf.userDir",
   autoLoad: "sgf.gameData.autoLoad",
   gameLanguage: "sgf.gameData.language",
+  uiLanguage: "sgf.ui.language",
   inspectorSections: "sgf.inspector.sections",
   dockWidth: "sgf.dock.width",
   dockCollapsed: "sgf.dock.collapsed",

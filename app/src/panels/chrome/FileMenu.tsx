@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import { documentCapabilities } from "../../lib/capabilities";
 import { DOCUMENT_KINDS, isPaintTarget } from "../../lib/documentKinds";
 import { shortcutLabel } from "../../lib/keys";
@@ -20,13 +21,14 @@ const RECENT = 4;
 
 /** The documents opened last, either kind, straight back to the file. */
 function RecentDocs({ onOpen }: { onOpen: (doc: RecentDoc) => void }) {
+  const t = useUiText();
   const recents = useRecentsStore((s) => s.recents);
   if (recents.length === 0) return null;
   const shown = [...recents].sort((a, b) => b.openedAt - a.openedAt).slice(0, RECENT);
 
   return (
     <>
-      <div className="menu-section">Open recent</div>
+      <div className="menu-section">{t("Open recent")}</div>
       {shown.map((doc) => (
         <button
           key={doc.path}

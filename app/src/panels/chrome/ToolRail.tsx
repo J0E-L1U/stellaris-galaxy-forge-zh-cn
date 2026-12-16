@@ -1,3 +1,4 @@
+import { useUiText } from "../../lib/uiText";
 import type { ReactNode } from "react";
 import { documentCapabilities } from "../../lib/capabilities";
 import { shortcutLabel, toolAction } from "../../lib/keys";
@@ -89,6 +90,7 @@ function titled(what: string, key: string): string {
  * (ADR 0005). The bar's mode says which of the tools and whether the symmetry show.
  */
 export function ToolRail() {
+  const translate = useUiText();
   const tool = useToolStore((s) => s.tool);
   const setTool = useToolStore((s) => s.setTool);
   const capabilities = useFileSessionStore(documentCapabilities);
@@ -99,8 +101,8 @@ export function ToolRail() {
   const redoEntry = useEditorStore(nextRedo);
 
   return (
-    <div className="tool-rail" role="toolbar" aria-orientation="vertical" aria-label="Map tools">
-      <div className="tool-rail-group" role="group" aria-label="Tools">
+    <div className="tool-rail" role="toolbar" aria-orientation="vertical" aria-label={translate("Map tools")}>
+      <div className="tool-rail-group" role="group" aria-label={translate("Tools")}>
         {TOOLS.filter((t) => (t.id === "select" || brushes) && toolTakes(capabilities, t.id)).map(
           (t) => (
             <button
@@ -108,8 +110,8 @@ export function ToolRail() {
               type="button"
               className="icon"
               aria-pressed={tool === t.id}
-              aria-label={t.label}
-              title={titled(t.label, shortcutLabel(toolAction(t.id)))}
+              aria-label={translate(t.label)}
+              title={titled(translate(t.label), shortcutLabel(toolAction(t.id)))}
               onClick={() => setTool(t.id)}
             >
               {ICONS[t.id]}
@@ -118,16 +120,16 @@ export function ToolRail() {
         )}
       </div>
       {symmetryShown && (
-        <div className="tool-rail-group tool-rail-symmetry" role="group" aria-label="Symmetry">
+        <div className="tool-rail-group tool-rail-symmetry" role="group" aria-label={translate("Symmetry")}>
           <SymmetryControl />
         </div>
       )}
-      <div className="tool-rail-group tool-rail-foot" role="group" aria-label="History">
+      <div className="tool-rail-group tool-rail-foot" role="group" aria-label={translate("History")}>
         <button
           type="button"
           className="icon"
           disabled={!undoEntry}
-          aria-label="Undo"
+          aria-label={translate("Undo")}
           title={titled(
             undoEntry ? `Undo ${undoEntry.description}` : "Undo",
             shortcutLabel("undo"),
@@ -143,7 +145,7 @@ export function ToolRail() {
           type="button"
           className="icon"
           disabled={!redoEntry}
-          aria-label="Redo"
+          aria-label={translate("Redo")}
           title={titled(
             redoEntry ? `Redo ${redoEntry.description}` : "Redo",
             shortcutLabel("redo"),
